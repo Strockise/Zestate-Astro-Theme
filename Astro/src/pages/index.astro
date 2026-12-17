@@ -1,0 +1,680 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PropertyCard from '../components/cards/PropertyCard.astro';
+import { getPosts, getProperties, paths } from '../lib/content';
+import { formatDate } from '../lib/utils';
+import { CMS_IMAGE_SIZES } from '../lib/ix';
+import Cta from '../components/Cta.astro';
+
+// Initial states for the page-load/scroll interactions (from the original page <head>).
+const ixStyles = "@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349da4\"] {-webkit-transform:translate3d(-200%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-200%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-200%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-200%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"ab55b746-45db-d45e-6931-21a618956b02\"] {opacity:1;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d80\"] {opacity:0;}}@media (max-width:991px) and (min-width:768px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d90\"] {opacity:0;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d81\"] {opacity:0;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d9f\"] {opacity:0;}}@media (max-width:767px) and (min-width:480px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d90\"] {opacity:0;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d81\"] {opacity:0;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d9f\"] {opacity:0;}}@media (max-width:479px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d90\"] {opacity:0;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d81\"] {opacity:0;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"64476efa-30f2-0b13-d8d2-fb0444349d9f\"] {opacity:0;}}";
+// Featured listings: the four newest properties.
+const featured = (await getProperties()).slice(0, 4);
+// Blog: the article marked "featured on home" in the large card, then the three newest others.
+const posts = await getPosts();
+const largePost = posts.find((p) => p.featuredOnHome) ?? posts[0];
+const large = largePost ? [largePost] : [];
+const small = posts.filter((p) => p !== largePost).slice(0, 3);
+---
+
+<BaseLayout pageId="674c53728ab05d1879da55f7" navVariant="base"  description="Zestate is a real estate theme for Astro: browse featured listings, meet our agents and read market insights. Find, buy or sell your dream property with ease." ixStyles={ixStyles}>
+  <div class="main">
+    <section class="hero-section">
+      <div data-w-id="38e176e5-32a7-7b73-d4d1-dd29c0e151f3" class="hero-sticky-container">
+        <div class="hero-stiky">
+          <div data-w-id="734aadd1-c416-08c3-5a2d-a3948fb6d5cc" class="hero-wrapper">
+            <div class="hero-contents-wrap z-index-1">
+              <div class="w-layout-blockcontainer main-container w-container">
+                <div class="section-heading-block flex-vertical-center is-home">
+                  <div class="display-title-block">
+                    <div class="overflow-none">
+                      <h1 class="display-title text-white one">Discover <span class="text-green">your</span></h1>
+                    </div>
+                    <div class="overflow-none">
+                      <div class="display-title text-white two"><span class="text-green">dream</span> <span>property</span></div>
+                    </div>
+                  </div>
+                  <div data-w-id="8631440e-7d9f-20c1-acc5-ca2e2c9849c7" style="opacity:0" class="section-summary-block is-hero">
+                    <p class="section-summary text-white">Explore homes, offices, and rentals with ease. Zestate connects you with properties that match your lifestyle and needs.</p>
+                  </div>
+                  <div data-w-id="b0b85448-511a-a06f-7c7c-70d7353fbe84" style="opacity:0" class="section-button-block">
+                    <a href="/listing" class="primary-button-wrapper green w-inline-block">
+                      <div class="button-arrow left bg-green">
+                        <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                            <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                          </svg></div>
+                      </div>
+                      <div class="primary-button bg-green">
+                        <div class="button-text">View Listings</div>
+                      </div>
+                      <div class="button-arrow right bg-green">
+                        <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                            <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                          </svg></div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-image-wrap">
+              <div style="-webkit-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1.2, 1.2, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-bg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-w-id="77361654-0934-838e-9138-309afa956090" class="benefits-section overflow-none">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="benefits-contents-wrapper">
+          <div data-w-id="58e3a95f-b13f-a6e5-722b-2300fe845387" class="benefits-texts-wrapper">
+            <div class="benefits-text-block">
+              <div class="benefits-text text-one">When purchasing a home⁠,<span class="text-icon">      </span>you are</div>
+              <div class="benefits-text text-ab-one">When purchasing a home⁠,<span class="text-icon">      </span>you are</div>
+            </div>
+            <div class="benefits-text-block">
+              <div class="benefits-text text-two">also purchasing a place where</div>
+              <div class="benefits-text text-ab-two">also purchasing a place where</div>
+            </div>
+            <div class="benefits-text-block">
+              <div class="benefits-text text-three">important<span class="text-icon icon-two">         </span>moments will be</div>
+              <div class="benefits-text text-ab-three">important<span class="text-icon icon-two">         </span>moments will be</div>
+            </div>
+            <div class="benefits-text-block">
+              <div class="benefits-text text-four">shared with family<span class="text-icon icon-three">        </span>and friends.</div>
+              <div class="benefits-text text-ab-four">shared with family<span class="text-icon icon-three">        </span>and friends.</div>
+            </div>
+          </div>
+          <div data-w-id="5fcdec87-e516-7902-6b77-c34c0c6a10e7" class="benefits-texts-wrapper is-mobile">
+            <div class="benefits-text-block">
+              <div data-w-id="4fbf89c1-8fdb-9bfa-2c76-dec6e0087e78" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="benefits-text">When purchasing a home⁠,<span class="text-icon">      </span>you are also purchasing a place where important<span class="text-icon icon-two">         </span>moments will be shared with family<span class="text-icon icon-three">        </span>and friends. </div>
+            </div>
+          </div>
+          <div class="benefits-image-block"><img src="/images/benefits_image_one.png" loading="lazy" alt="Luxury craftsman-style home with dark siding, prominent wood trim, and a large front lawn surrounded by trees." class="benefit-image one"><img src="/images/benefits_image_two.png" loading="lazy" alt="Stunning lakeside residence with seamless indoor-outdoor living, showcasing a minimalist design and a tranquil waterfront setting." class="benefit-image two"></div>
+        </div>
+      </div>
+      <div class="section-glow-block"><img src="/images/green_blurr_icon.svg" loading="lazy" style="opacity:0" alt="Green Glow Effect" class="section-glow-image one"><img src="/images/violet_blurr_icon.svg" loading="lazy" style="opacity:0" alt="Purple Glow Effect" class="section-glow-image two"></div>
+    </section>
+    <section data-w-id="f9b88370-a196-6d87-15f4-8266df938b1e" class="about-us-section">
+      <div class="about-sticky">
+        <div class="about-background">
+          <div class="about-background-inner-svg"></div>
+        </div>
+        <div class="w-layout-blockcontainer main-container w-container">
+          <div class="about-statistic-01-02">
+            <div class="about-statistic-top-content">
+              <div class="about-title-block">
+                <h2 class="section-title text-white">About us</h2>
+              </div>
+            </div>
+            <div class="about-statistic-center-content">
+              <div class="about-statistic-center-title-block">
+                <h3 class="about-inner-title text-white">Explore <span class="text-green">the</span></h3>
+                <h3 class="about-inner-title text-white"><span class="text-green">number</span> behind </h3>
+                <h3 class="about-inner-title text-white">our business</h3>
+                <h3 class="about-inner-title text-white">success</h3>
+              </div>
+              <div class="about-icon-block"></div>
+            </div>
+            <div class="about-statistic-bottom-content">
+              <p class="about-statis-details-text">We understand that finding the perfect property or selling a cherished home is one of life’s major decisions.</p>
+              <p class="about-statis-details-text is-right">At Zestate, we believe in delivering a seamless real estate experience. Our team of experienced agents and market experts work closely with you to help find or sell properties that fit your needs.</p>
+            </div>
+            <div class="about-stat-noise-background"></div>
+          </div>
+        </div>
+        <div class="about-statistics-03">
+          <div class="zoom-03">
+            <div class="text-number-statistics">15+</div>
+            <div class="line-statistic"></div>
+            <div class="wrap-content">
+              <div class="text-signature-statistics">years of experience</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-statistic-04">
+          <div class="zoom-4">
+            <div class="text-number-statistics">1000+</div>
+            <div class="line-statistic"></div>
+            <div class="wrap-content">
+              <div class="text-signature-statistics">happy clients</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-statisic-05">
+          <div class="zoom-5">
+            <div class="text-number-statistics">50+</div>
+            <div class="line-statistic"></div>
+            <div class="wrap-content">
+              <div class="text-signature-statistics">Total agents</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-statistic-06">
+          <div class="zoom-06">
+            <div class="text-number-statistics">1200+</div>
+            <div class="line-statistic"></div>
+            <div class="wrap-content">
+              <div class="text-signature-statistics">PROPERTY LISTED</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-statistic-07">
+          <div class="zoom-07">
+            <div class="text-number-statistics">10+</div>
+            <div class="line-statistic"></div>
+            <div class="wrap-content">
+              <div class="text-signature-statistics">Awards won</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="service-contents-wrapper">
+          <div class="section-heading-block">
+            <div class="section-title-block is-service">
+              <h2 class="section-title text-black">We simplify <span class="text-purple">real estatE</span> transactions with tailored <span class="text-purple">services.</span> </h2>
+              <div class="text-animation-block variant-white"></div>
+            </div>
+          </div>
+          <div data-w-id="64476efa-30f2-0b13-d8d2-fb0444349d80" class="service-cards-block">
+            <a data-w-id="64476efa-30f2-0b13-d8d2-fb0444349d90" href="/buying" class="service-card inactive one w-inline-block">
+              <div class="section-texts-wrapper">
+                <div class="service-title-block service-card-ab">
+                  <div class="service-title lower-text">Buying</div>
+                </div>
+                <div class="service-text-content in-active">
+                  <div class="service-title-block">
+                    <div class="service-title active-text">Buying</div>
+                  </div>
+                  <div class="service-summary-block">
+                    <p class="service-summary">Buying a home is a significant milestone, and we’re here to make it a smooth experience.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-blurr"></div>
+              <div class="service-card-hover-arrow-wrapper">
+                <div class="card-hover-arrow-block"><img src="/images/green_arrow_right.svg" loading="lazy" alt="A Green Arrow Icon In Right Side" class="card-hover-icon"></div>
+              </div>
+            </a>
+            <a data-w-id="64476efa-30f2-0b13-d8d2-fb0444349d81" href="/selling" class="service-card inactive two w-inline-block">
+              <div class="section-texts-wrapper">
+                <div class="service-text-content in-active">
+                  <div class="service-title-block">
+                    <div class="service-title active-text">Selling</div>
+                  </div>
+                  <div class="service-summary-block">
+                    <p class="service-summary">Looking to sell your property? Zestate offers a strategic approach to get you the best value in the shortest time.</p>
+                  </div>
+                </div>
+                <div class="service-title-block service-card-ab">
+                  <div class="service-title lower-text">Selling</div>
+                </div>
+              </div>
+              <div class="card-blurr"></div>
+              <div class="service-card-hover-arrow-wrapper">
+                <div class="card-hover-arrow-block"><img src="/images/green_arrow_right.svg" loading="lazy" alt="A Green Arrow Icon In Right Side" class="card-hover-icon"></div>
+              </div>
+            </a>
+            <a data-w-id="64476efa-30f2-0b13-d8d2-fb0444349d9f" href="/consulting" class="service-card active three w-inline-block">
+              <div class="section-texts-wrapper">
+                <div data-w-id="64476efa-30f2-0b13-d8d2-fb0444349da4" class="service-title-block service-card-ab active">
+                  <div class="service-title lower-text-active">Consulting</div>
+                </div>
+                <div data-w-id="ab55b746-45db-d45e-6931-21a618956b02" class="service-text-content active">
+                  <div class="service-title-block">
+                    <div class="service-title active-text">Consulting</div>
+                  </div>
+                  <div class="service-summary-block">
+                    <p class="service-summary">Our consulting services provide you with valuable insights, financial analysis, and advice tailored to your goals.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-blurr"></div>
+              <div class="service-card-hover-arrow-wrapper">
+                <div class="card-hover-arrow-block"><img src="/images/green_arrow_right.svg" loading="lazy" alt="A Green Arrow Icon In Right Side" class="card-hover-icon"></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="listing-section">
+      <div class="listing-contents-wrapper">
+        <div class="w-layout-blockcontainer main-container w-container">
+          <div class="featured-contents-wrapper">
+            <div class="section-heading-block flex-right-bottom">
+              <div class="section-title-block max-width-650">
+                <h2 class="section-title text-white">Discover Our Featured <span class="text-green">Listings</span></h2>
+              </div>
+              <div class="section-button-block">
+                <a href="/listing" class="primary-button-wrapper green w-inline-block">
+                  <div class="button-arrow left bg-green">
+                    <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                        <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                      </svg></div>
+                  </div>
+                  <div class="primary-button bg-green">
+                    <div class="button-text">View Listings</div>
+                  </div>
+                  <div class="button-arrow right bg-green">
+                    <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                        <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                      </svg></div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-w-id="d4b8647c-53ea-a331-8a24-fa5bbf2ece36" class="listing-sticky-container">
+          <div class="listing-sticky-block">
+            <div class="w-layout-blockcontainer main-container w-container">
+              <div class="featured-cards-wrapper w-dyn-list">
+                <div data-w-id="d4b8647c-53ea-a331-8a24-fa5bbf2ece3a" role="list" class="featured-cards-block w-dyn-items">
+                  {featured.map((property) => <PropertyCard property={property} variant="home" />)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery-section">
+      <div class="main-container">
+        <div class="section-heading-block flex-right-bottom">
+          <div class="section-title-block max-width-760">
+            <h2 class="section-title text-white">explore our outstanding <span class="text-green">gallery</span></h2>
+            <div class="text-animation-block"></div>
+          </div>
+        </div>
+      </div>
+      <div data-w-id="da23fde2-6847-440a-58de-0ab712a3a694" class="gallery-sticky-wrapper">
+        <div class="gallery-image-sticky">
+          <div class="gellery-top-images-block">
+            <div class="gallery-images-wrapper">
+              <div class="gallery-image-block"><img src="/images/gallery_image_one.png" loading="lazy" alt="Tall, modern building with a dark exterior, showcasing a vertical design and a dramatic perspective against the sky." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_seven.png" loading="lazy" alt="Unique architectural design featuring a grid of oval windows on a vibrant orange building exterior." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_three.png" loading="lazy" alt="Modern home with a warm wood exterior, multiple gables, large windows, and a backdrop of tall pine trees." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_four.png" loading="lazy" alt="Elegant apartment building showcasing historic architecture, including a rounded corner, balconies, and detailed stonework." class="gallery-image"></div>
+            </div>
+            <div class="gallery-images-wrapper">
+              <div class="gallery-image-block"><img src="/images/gallery_image_one.png" loading="lazy" alt="Tall, modern building with a dark exterior, showcasing a vertical design and a dramatic perspective against the sky." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_seven.png" loading="lazy" alt="Unique architectural design featuring a grid of oval windows on a vibrant orange building exterior." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_three.png" loading="lazy" alt="Modern home with a warm wood exterior, multiple gables, large windows, and a backdrop of tall pine trees." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_four.png" loading="lazy" alt="Elegant apartment building showcasing historic architecture, including a rounded corner, balconies, and detailed stonework." class="gallery-image"></div>
+            </div>
+            <div class="gallery-images-wrapper">
+              <div class="gallery-image-block"><img src="/images/gallery_image_one.png" loading="lazy" alt="Tall, modern building with a dark exterior, showcasing a vertical design and a dramatic perspective against the sky." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_seven.png" loading="lazy" alt="Unique architectural design featuring a grid of oval windows on a vibrant orange building exterior." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_three.png" loading="lazy" alt="Modern home with a warm wood exterior, multiple gables, large windows, and a backdrop of tall pine trees." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_four.png" loading="lazy" alt="Elegant apartment building showcasing historic architecture, including a rounded corner, balconies, and detailed stonework." class="gallery-image"></div>
+            </div>
+          </div>
+          <div class="gellery-bottom-images-block">
+            <div class="gallery-bottom-images-wrapper">
+              <div class="gallery-image-block"><img src="/images/gallery_image_five.png" loading="lazy" alt="Building with a clock tower, featuring a copper roof, stone accents, and a multi-peaked roofline." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_six.png" loading="lazy" alt="Two-story gray house with white trim, an orange tile roof, and a small white fence in the foreground." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_eight.png" loading="lazy" alt="Multi-level contemporary residence featuring a minimalist design, glass railings, and outdoor living spaces." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_seven.png" loading="lazy" alt="Unique architectural design featuring a grid of oval windows on a vibrant orange building exterior." class="gallery-image"></div>
+            </div>
+            <div class="gallery-bottom-images-wrapper">
+              <div class="gallery-image-block"><img src="/images/gallery_image_five.png" loading="lazy" alt="Building with a clock tower, featuring a copper roof, stone accents, and a multi-peaked roofline." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_six.png" loading="lazy" alt="Two-story gray house with white trim, an orange tile roof, and a small white fence in the foreground." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_eight.png" loading="lazy" alt="Multi-level contemporary residence featuring a minimalist design, glass railings, and outdoor living spaces." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_seven.png" loading="lazy" alt="Unique architectural design featuring a grid of oval windows on a vibrant orange building exterior." class="gallery-image"></div>
+            </div>
+            <div class="gallery-bottom-images-wrapper">
+              <div class="gallery-image-block"><img src="/images/gallery_image_five.png" loading="lazy" alt="Building with a clock tower, featuring a copper roof, stone accents, and a multi-peaked roofline." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_six.png" loading="lazy" alt="Two-story gray house with white trim, an orange tile roof, and a small white fence in the foreground." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_eight.png" loading="lazy" alt="Multi-level contemporary residence featuring a minimalist design, glass railings, and outdoor living spaces." class="gallery-image"></div>
+              <div class="gallery-image-block"><img src="/images/gallery_image_seven.png" loading="lazy" alt="Unique architectural design featuring a grid of oval windows on a vibrant orange building exterior." class="gallery-image"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div data-w-id="ca3683f7-369b-39b1-c40c-7524e34cef9f" class="sticky-container">
+      <div class="stiky">
+        <section class="testiomonial-section">
+          <div class="w-layout-blockcontainer main-container w-container">
+            <div class="testiomonial-contents-wrapper">
+              <div class="section-heading-block flex-vertical-center">
+                <div class="section-title-block max-width-650">
+                  <h2 class="section-title text-white">What <span class="text-green">Our Clients</span> Are Saying</h2>
+                  <div class="text-animation-block"></div>
+                </div>
+              </div>
+              <div data-w-id="0b473f41-daa2-d802-d771-db4db90de5a0" style="-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="testiomonial-cards-wrapper">
+                <div style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="testiomonial-card-top-blurr"></div>
+                <div data-w-id="b6f00a38-5351-1d76-d31b-3f86a9ec671f" class="testiomonial-cards-grid">
+                  <div class="testiomonial-cards-single-column">
+                    <div class="tesiomonial-cards-block upper">
+                      <div class="testiomonial-card highlighted-card-one">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_one.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name">Jane Cooper</div>
+                            <div class="client-designation">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_two.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card highlighted-card-two">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_four.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tesiomonial-cards-block upper">
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_one.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card highlighted-card-one">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_two.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name">Jane Cooper</div>
+                            <div class="client-designation">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_four.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="testiomonial-cards-single-column">
+                    <div class="tesiomonial-cards-block lower">
+                      <div class="testiomonial-card highlighted-card-two">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_three.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_four.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card highlighted-card-one">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_five.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name">Jane Cooper</div>
+                            <div class="client-designation">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tesiomonial-cards-block lower">
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_three.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card highlighted-card-two">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_four.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card highlighted-card-one">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_five.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="testiomonial-cards-single-column">
+                    <div class="tesiomonial-cards-block upper">
+                      <div class="testiomonial-card highlighted-card-one">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_six.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name">Jane Cooper</div>
+                            <div class="client-designation">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_seven.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card highlighted-card-two">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_four.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tesiomonial-cards-block upper">
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_one.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card highlighted-card-one">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_two.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name">Jane Cooper</div>
+                            <div class="client-designation">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="testiomonial-card">
+                        <div class="testiomonial-summary-block">
+                          <p class="testiomonial-summary text-white">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                        </div>
+                        <div class="testiomonial-client-info-block">
+                          <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_four.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                          <div class="testiomonial-client-texts-block">
+                            <div class="client-name text-white">Jane Cooper</div>
+                            <div class="client-designation text-white">Businessman</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="testiomonial-card-bottom-blurr"></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-star-block">
+            <div style="clip-path:url(#star);-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0)" data-w-id="14421d2e-8cff-8ff1-4d6a-e95e18e88aa3" class="testimonial-star"></div><svg xmlns="http://www.w3.org/2000/svg" width="0px" height="0px" viewbox="0 0 204 205" fill="none">
+              <defs>
+                <clippath id="star" clippathunits="objectBoundingBox">
+                  <path d="M0.5367647058823529,0.004878048780487805l-0.11274509803921569,0.00975609756097561l0.029411764705882353,0.37317073170731707l-0.23529411764705882,-0.28292682926829266l-0.09068627450980392,0.07317073170731707l0.21323529411764705,0.2634146341463415l-0.3235294117647059,-0.024390243902439025l-0.012254901960784314,0.11951219512195121l0.3627450980392157,0.02926829268292683l-0.26715686274509803,0.21951219512195122l0.07107843137254902,0.09268292682926829l0.2769607843137255,-0.22439024390243903l-0.02696078431372549,0.32926829268292684l0.11764705882352941,0.00975609756097561l0.029411764705882353,-0.32439024390243903l0.25735294117647056,0.2073170731707317l0.07352941176470588,-0.09024390243902439l-0.26715686274509803,-0.21951219512195122l0.3627450980392157,-0.03414634146341464l-0.012254901960784314,-0.11463414634146342l-0.3235294117647059,0.026829268292682926l0.21323529411764705,-0.2658536585365854l-0.08823529411764706,-0.07317073170731707l-0.21323529411764705,0.26097560975609757l-0.03431372549019608,-0.36097560975609755z" stroke="black"></path>
+                </clippath>
+              </defs>
+            </svg>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="blog-section is-home">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="blog-contents-wrap">
+          <div class="section-heading-block flex-vertical-center">
+            <div class="section-title-block max-width-760">
+              <h2 class="section-title text-black">Stay Informed with <span class="text-purple">Zestate Insights</span></h2>
+              <div class="text-animation-block variant-white"></div>
+            </div>
+          </div>
+          <div data-w-id="65f436b5-d8c0-bc25-7441-276c050c848b" style="opacity:0" class="blog-cards-wrapper">
+            <div class="blog-collection-list-wrapper w-dyn-list">
+              <div role="list" class="blog-collection-list w-dyn-items">
+                {large.map((post) => (
+<div role="listitem" class="blog-card-wrapper w-dyn-item">
+                  <div data-w-id="c9b56135-0406-1062-a856-e2ac97ddc131" class="blog-card-large">
+                    <a href={paths.post(post.slug)} class="blog-image-block w-inline-block"><img src={post.thumbnail?.src} srcset={post.thumbnail?.srcset} sizes={post.thumbnail?.srcset ? CMS_IMAGE_SIZES : undefined} loading="lazy" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0)" alt={post.thumbnail?.alt ?? ""} class="blog-image-large" /></a>
+                    <div class="blog-texts-block is-lrage">
+                      <div class="blog-info-block">
+                        <div style="color:rgb(254,255,245)" class="blog-post-date is-highlighted-card">{formatDate(post.date)}</div>
+                        <div style="background-color:rgb(254,255,245)" class="blog-dot bg-white"></div>
+                        <a style="color:rgb(254,255,245)" href={paths.category(post.category?.slug ?? "")} class="blog-category-text is-large-card">{post.category?.name}</a>
+                      </div>
+                      <a style="color:rgb(254,255,245)" href={paths.post(post.slug)} class="blog-title-block is-highlighted-card w-inline-block">
+                        <div class="blog-title heading-extra-sm">{post.title}</div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+))}
+              </div>
+            </div>
+            <div class="blog-collection-list-wrapper w-dyn-list">
+              <div role="list" class="blog-collection-list w-dyn-items">
+                {small.map((post) => (
+<div role="listitem" class="blog-card blog-card-small w-dyn-item">
+                  <a href={paths.post(post.slug)} class="blog-image-block w-inline-block"><img src={post.thumbnail?.src} srcset={post.thumbnail?.srcset} sizes={post.thumbnail?.srcset ? CMS_IMAGE_SIZES : undefined} loading="lazy" alt={post.thumbnail?.alt ?? ""} class="blog-image-small" /></a>
+                  <div class="blog-texts-block">
+                    <div class="blog-texts-block padding-0">
+                      <div class="blog-info-block text-black">
+                        <div class="blog-date-text">{formatDate(post.date)}</div>
+                        <div class="blog-dot"></div>
+                        <a href={paths.category(post.category?.slug ?? "")} class="blog-category-text text-black">{post.category?.name}</a>
+                      </div>
+                      <a href={paths.post(post.slug)} class="blog-title-block is-small w-inline-block">
+                        <div class="blog-title heading-extra-sm">{post.title}</div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+))}
+              </div>
+            </div>
+          </div>
+          <div data-w-id="eddc97e5-9df3-a5a8-8689-92af038e7d41" style="opacity:0" class="blog-button-block flex-center">
+            <a href="/blog" class="primary-button-wrapper is-no-color w-inline-block">
+              <div class="button-arrow left bg-green">
+                <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                    <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                  </svg></div>
+              </div>
+              <div class="primary-button bg-green">
+                <div class="button-text">Explore all Blog</div>
+              </div>
+              <div class="button-arrow right bg-green">
+                <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                    <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                  </svg></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <Cta />
+  </div>
+
+</BaseLayout>

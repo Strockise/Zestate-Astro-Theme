@@ -1,0 +1,19 @@
+{
+  "site": {
+    "name": "Zestate",
+    "title": "Zestate – Real Estate Astro Theme",
+    "description": "Zestate is a real estate theme for Astro, powered by Strapi CMS. Launch a sleek, professional website for agencies, consultants and property platforms to help clients buy, sell or invest.",
+    "ogImage": "/images/open_graph.webp",
+    "language": "en"
+  },
+  "credits": {
+    "designBy": { "label": "Glimix Studio", "url": "https://glimix.studio" },
+    "poweredBy": { "label": "Astro", "url": "https://astro.build" }
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "+1 (555) 123-4567",
+    "_formAction": "Where the contact form posts (for example a Formspree endpoint). Leave empty to show the success message without sending.",
+    "formAction": ""
+  }
+}

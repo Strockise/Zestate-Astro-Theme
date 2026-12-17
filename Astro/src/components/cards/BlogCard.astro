@@ -1,0 +1,30 @@
+---
+import { paths, type Post } from '../../lib/content';
+import { formatDate } from '../../lib/utils';
+
+interface Props {
+  post: Post;
+  /** Blog-page styling of the category and title ("is-blog-page"). */
+  blogPage?: boolean;
+  /** Extra class on the dot between date and category, e.g. "bg-purple". */
+  dotClass?: string;
+}
+
+const { post, blogPage = false, dotClass = '' } = Astro.props;
+const img = post.thumbnail;
+const mod = blogPage ? ' is-blog-page' : '';
+---
+
+<div role="listitem" class="blog-card-v2 w-dyn-item">
+  <a href={paths.post(post.slug)} class="blog-v2-image-block w-inline-block">{img && <img src={img.src} srcset={img.srcset} sizes={img.srcset ? '(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px' : undefined} loading="lazy" alt={img.alt} class="blog-image-v2" />}</a>
+  <div class="blog-texts-block-v2">
+    <div class="blog-info-block">
+      <div class="blog-post-date">{formatDate(post.date)}</div>
+      <div class={dotClass ? `blog-dot ${dotClass}` : 'blog-dot'}></div>
+      {post.category && <a href={paths.category(post.category.slug)} class={`blog-category-text${mod} text-black`}>{post.category.name}</a>}
+    </div>
+    <a href={paths.post(post.slug)} class={`blog-title-block${mod} w-inline-block`}>
+      <div class="blog-title heading-extra-sm">{post.title}</div>
+    </a>
+  </div>
+</div>

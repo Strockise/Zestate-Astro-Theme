@@ -1,0 +1,89 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cta from '../../components/Cta.astro';
+import BlogCard from '../../components/cards/BlogCard.astro';
+import { getPosts, paths, type Post } from '../../lib/content';
+import { formatDate } from '../../lib/utils';
+import { blocksToHtml } from '../../lib/blocks';
+import { CMS_IMAGE_SIZES } from '../../lib/ix';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    // "Related articles": the three newest other articles
+    props: { post, related: posts.filter((p) => p.slug !== post.slug).slice(0, 3) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, related } = Astro.props as { post: Post; related: Post[] };
+const cover = post.coverImage;
+const author = post.author;
+const firstText = (post.content as { type: string; children?: { text?: string }[] }[])
+  .find((b) => b.type === 'paragraph' && b.children?.some((c) => (c.text ?? '').trim().length > 20))
+  ?.children?.map((c) => c.text)
+  .join('');
+const description = firstText ? (firstText.length > 155 ? `${firstText.slice(0, 152).trimEnd()}…` : firstText) : `${post.title} – Zestate blog`;
+const glowTwo = ['-webkit-', '-moz-', '-ms-', ''].map((p) => `${p}transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)`).join(';');
+---
+
+<BaseLayout pageId="675050483f7ed3b8d61d5291" navVariant="black" title={`${post.title} – Zestate`} description={description} image={cover?.src} type="article">
+  <main class="main">
+    <section data-w-id="1ff38659-4d38-bcd8-b6bb-eaf1f2463fe7" class="blog-details-section page-top-gap">
+      <div class="w-layout-blockcontainer main-container is-blogs w-container">
+        <div class="blog-details-contents-wrapper">
+          <div data-w-id="9a3746bc-766f-5ae3-e700-fa0fd330c134" style="opacity:0" class="blog-details-title-block">
+            <h1 class="blog-details-title text-black">{post.title}</h1>
+          </div>
+          <div data-w-id="fc587a35-aeda-7c4f-7988-2b6daaf404b2" style="opacity:0" class="blog-details-image-block">
+            {cover && <img src={cover.src} srcset={cover.srcset} sizes={cover.srcset ? CMS_IMAGE_SIZES : undefined} loading="eager" alt={cover.alt} class="blog-details-image" />}
+            <div class="blog-inner-contents-wrapper">
+              <div class="blog-inner-contents-block">
+                <div class="blog-info-block is-details">
+                  <div class="blog-post-date is-highlighted-card">{formatDate(post.date)}</div>
+                  <div class="blog-dot bg-white"></div>
+                  {post.category && <a href={paths.category(post.category.slug)} class="blog-category-text is-details">{post.category.name}</a>}
+                  {post.readTime && <div class="blog-dot bg-white"></div>}
+                  {post.readTime && <div class="blog-post-date is-highlighted-card">{post.readTime}</div>}
+                </div>
+                {
+                  author && (
+                    <div class="blog-writter-info-wrapper">
+                      <div class="blog-writter-image-block">{author.photo && <img src={author.photo.src} srcset={author.photo.srcset} sizes={author.photo.srcset ? CMS_IMAGE_SIZES : undefined} loading="lazy" alt="" class="blog-writter-image" />}</div>
+                      <div class="blog-writter-info-block text-white">
+                        <div class="blog-writter-name heading-extra-sm">{author.name}</div>
+                        <p class="blog-writter-designation">{author.designation}</p>
+                      </div>
+                    </div>
+                  )
+                }
+              </div>
+            </div>
+          </div>
+          <div data-w-id="28c6495a-d2e0-6833-7b84-6519b8a1e03b" style="opacity:0" class="blog-details-info-block">
+            <div class="blog-info w-richtext" set:html={blocksToHtml(post.content)} />
+          </div>
+        </div>
+      </div>
+      <div class="section-glow-block"><img src="/images/green_blurr_icon.svg" loading="lazy" alt="" class="section-glow-image one is-blog-details-glow-one" /><img src="/images/violet_blurr_icon.svg" loading="lazy" style={glowTwo} alt="" class="section-glow-image two" /></div>
+    </section>
+    <section class="blog-section">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="blog-v2-contents-wrapper">
+          <div class="section-heading-block flex-center">
+            <div class="section-title-block max-width-760">
+              <h2 class="section-title">Related <span class="text-purple">articles</span></h2>
+            </div>
+          </div>
+          <div data-w-id="0841975c-ed91-d6a2-af41-9b332138afe7" style="opacity:0" class="blogs-collection-list-wrapper w-dyn-list">
+            <div role="list" class="blogs-v2-cards-block w-dyn-items">
+              {related.map((p) => <BlogCard post={p} blogPage />)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <Cta />
+  </main>
+</BaseLayout>

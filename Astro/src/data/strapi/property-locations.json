@@ -1,0 +1,26 @@
+[
+  {
+    "id": 8,
+    "documentId": "kxj5lhhi0l0h78c0sg42gn00",
+    "name": "Miami",
+    "slug": "miami"
+  },
+  {
+    "id": 6,
+    "documentId": "f5kymed4o7dun7xj0sxvvq3g",
+    "name": "Los Angelas",
+    "slug": "los-angelas"
+  },
+  {
+    "id": 4,
+    "documentId": "o9oq20ykdv99wod3zwroh4yf",
+    "name": "New york",
+    "slug": "new-york"
+  },
+  {
+    "id": 2,
+    "documentId": "uo2d5zdzeoasnfze6a9jg8eg",
+    "name": "San Francisco",
+    "slug": "san-francisco"
+  }
+]

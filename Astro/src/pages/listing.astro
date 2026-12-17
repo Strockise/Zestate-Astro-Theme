@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cta from '../components/Cta.astro';
+import ListingSections from '../components/listing/ListingSections.astro';
+import { getProperties } from '../lib/content';
+
+const properties = await getProperties();
+---
+
+<BaseLayout pageId="6751445d11c6b6144adf50fd" navVariant="base" title="Property Listings – Zestate" description="Browse homes, apartments, offices and commercial properties. Filter by property type, location and price range to find your next property with Zestate.">
+  <div class="main">
+    <ListingSections properties={properties} ids={{ filters: '8a15f012-3957-14f5-fc50-329c37dd5bd2', list: '2ae6cf27-26d4-d1ff-332a-29a9df0cecee' }} />
+    <Cta />
+  </div>
+</BaseLayout>

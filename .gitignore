@@ -1,0 +1,24 @@
+# Source material used for the conversion – not part of the theme
+/Template/
+/CMS/
+/SKILL.md
+
+# Dependencies, builds, local env
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Strapi runtime data and local admin credentials
+/Strapi/.tmp/
+/Strapi/.strapi/
+/Strapi/public/uploads/*
+!/Strapi/public/uploads/.gitkeep
+/Strapi/.admin-credentials.local.json
+/Strapi/types/
+
+.DS_Store
+Thumbs.db

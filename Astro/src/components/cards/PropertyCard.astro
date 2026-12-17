@@ -1,0 +1,47 @@
+---
+import { paths, type Property } from '../../lib/content';
+
+interface Props {
+  property: Property;
+  /** "home" = featured cards on the home pages (shows the price), "listing" = listing pages (shows the floor area). */
+  variant?: 'home' | 'listing';
+  /** Class of the hover arrow wrapper (the taxonomy pages use "card-hover-arrow-wrapper"). */
+  arrowClass?: string;
+}
+
+const { property: p, variant = 'listing', arrowClass = 'feature-card-card-hover-arrow-wrapper' } = Astro.props;
+const home = variant === 'home';
+const Name = home ? 'h4' : 'div';
+const Text = home ? 'p' : 'div';
+const image = p.smallImage;
+---
+
+<div role="listitem" class="feature-cards-wrapper w-dyn-item" data-search={`${p.name} ${p.address} ${p.propertyType?.name ?? ''} ${p.location?.name ?? ''}`.toLowerCase()}>
+  <a href={paths.property(p.slug)} class="feature-card w-inline-block">
+    <div class="feature-card-image-block">
+      {image && <img loading="lazy" src={image.src} srcset={image.srcset} sizes={image.srcset ? '(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px' : undefined} alt="Property Image" class="feature-card-bg-image" />}
+    </div>
+    <div class="feature-card-inner-contents-wrap">
+      <div class="feature-card-texts-block">
+        <Name class="property-name">{p.name}</Name>
+        <Text class="property-location">{p.address}</Text>
+      </div>
+      <div class="feature-card-bottom-contents-wrapper">
+        <div class="property-feature-block"><img loading="lazy" src="/images/bed_icon.svg" alt="Bed Icon" class="property-info-icon" />
+          <Text class="property-info-text">Beds:</Text>
+          <Text class="property-info-text">{p.bedrooms}</Text>
+        </div>
+        <div class="property-feature-block"><img loading="lazy" src="/images/bath_icon.svg" alt="Bathtub Icon" class="property-info-icon" />
+          <Text class="property-info-text">Baths:</Text>
+          <Text class="property-info-text">{p.bathrooms}</Text>
+        </div>
+        <div class="property-feature-block"><img loading="lazy" src="/images/square_fit_icon.svg" alt="Floor plan icon." class="property-info-icon" />
+          <div class="property-info-text">{home ? p.price : p.squareFootage}</div>
+        </div>
+      </div>
+    </div>
+    <div class={arrowClass}>
+      <div class="card-hover-arrow-block"><img loading="lazy" src="/images/green_arrow_right.svg" alt="A Green Arrow Icon In Right Side" class="card-hover-icon" /></div>
+    </div>
+  </a>
+</div>

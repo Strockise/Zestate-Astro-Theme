@@ -1,0 +1,9 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="floor-plan">
+<path id="Vector" d="M2.91797 11.0833H15.7513" stroke="#7065F0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M20.418 11.0833H25.0846" stroke="#7065F0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M11.082 25.0833V11.0833" stroke="#7065F0" stroke-width="1.75"/>
+<path id="Vector_4" d="M11.082 7.58335V2.91669" stroke="#7065F0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_5" d="M19.8346 19.8334C17.5013 19.8334 15.168 21.726 15.168 25.0834H12.2513C7.85152 25.0834 5.65164 25.0834 4.2848 23.7165C2.91797 22.3497 2.91797 20.1498 2.91797 15.75V12.25C2.91797 7.85024 2.91797 5.65036 4.2848 4.28352C5.65164 2.91669 7.85152 2.91669 12.2513 2.91669H15.7513C20.151 2.91669 22.351 2.91669 23.7178 4.28352C25.0846 5.65036 25.0846 7.85024 25.0846 12.25V20.8171C25.0846 23.1733 23.1746 25.0834 20.8184 25.0834" stroke="#7065F0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

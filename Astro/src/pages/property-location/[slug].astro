@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cta from '../../components/Cta.astro';
+import ListingSections from '../../components/listing/ListingSections.astro';
+import { getProperties, getPropertyLocations, type Term } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const properties = await getProperties();
+  return (await getPropertyLocations()).map((term) => ({
+    params: { slug: term.slug },
+    props: { term, properties: properties.filter((p) => p.location?.slug === term.slug) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { term, properties } = Astro.props as { term: Term; properties: Awaited<ReturnType<typeof getProperties>> };
+---
+
+<BaseLayout pageId="67541232eb733f845ba9a3b8" navVariant="base" title={`Properties in ${term.name} – Zestate`} description={`Browse properties for sale in ${term.name} with Zestate.`}>
+  <div class="main">
+    <ListingSections properties={properties} arrowClass="card-hover-arrow-wrapper" heroSizes="(max-width: 1439px) 100vw, 1584px" ids={{ filters: '2303edef-1293-678d-cad0-ce132219db66', cards: '2303edef-1293-678d-cad0-ce132219db9a' }} />
+    <Cta />
+  </div>
+</BaseLayout>

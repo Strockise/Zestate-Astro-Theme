@@ -1,0 +1,386 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PropertyCard from '../components/cards/PropertyCard.astro';
+import BlogCard from '../components/cards/BlogCard.astro';
+import { getPosts, getProperties } from '../lib/content';
+import Cta from '../components/Cta.astro';
+import FaqSection from '../components/FaqSection.astro';
+
+// Initial states for the page-load/scroll interactions (from the original page <head>).
+const ixStyles = "@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"1f2160d1-3178-25cd-e4b6-fe7df357b3d4\"] {-webkit-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;}html.w-mod-js:not(.w-mod-ix) [data-w-id=\"f3d32a44-fc8e-e453-8470-184b0924a235\"] {-webkit-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;}}@media (max-width:991px) and (min-width:768px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"8d189095-b9d2-b54c-d43c-d082eb30a08f\"] {opacity:0;}}@media (max-width:767px) and (min-width:480px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"8d189095-b9d2-b54c-d43c-d082eb30a08f\"] {opacity:0;}}@media (max-width:479px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"8d189095-b9d2-b54c-d43c-d082eb30a08f\"] {opacity:0;}}";
+const featured = (await getProperties()).slice(0, 4);
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<BaseLayout pageId="67514401ba7962ac206258b8" navVariant="black" title="Home Two – Zestate" description="Discover your dream property with Zestate. Featured listings, real estate services, client stories and the latest insights from our team." ixStyles={ixStyles}>
+  <main class="main">
+    <section data-w-id="298352d1-07f1-ceed-33c9-73cd168df558" class="hero-section-v2">
+      <div class="hero-v2-sticky">
+        <div class="hero-v2-images-wrapper">
+          <div class="hero-v2-images-block one"><img src="/images/hero_v2_Image_one.png" loading="lazy" alt="Luxury craftsman-style home with dark siding, prominent wood trim, and a large front lawn surrounded by trees." class="hero-v2-image"></div>
+          <div class="hero-v2-images-block two"><img src="/images/hero_v2_Image_three.png" loading="lazy" alt="Luxury home nestled in a vineyard, featuring a minimalist design, outdoor living spaces, and panoramic views." class="hero-v2-image"></div>
+          <div class="hero-v2-images-block three"><img src="/images/hero_v2_Image_two.png" loading="lazy" alt="Modern home with a warm wood exterior, multiple gables, large windows, and a backdrop of tall pine trees." class="hero-v2-image"></div>
+          <div class="hero-v2-images-block four"><img src="/images/hero_v2_Image_four.png" loading="lazy" alt="Stunning lakeside residence with seamless indoor-outdoor living, showcasing a minimalist design and a tranquil waterfront setting." class="hero-v2-image"></div>
+          <div class="hero-v2-images-block five"><img src="/images/hero_v2_Image_one.png" loading="lazy" alt="Luxury craftsman-style home with dark siding, prominent wood trim, and a large front lawn surrounded by trees." class="hero-v2-image"></div>
+          <div class="hero-v2-images-block seven"><img src="/images/hero_v2_Image_two.png" loading="lazy" alt="Modern home with a warm wood exterior, multiple gables, large windows, and a backdrop of tall pine trees." class="hero-v2-image"></div>
+          <div class="hero-v2-images-block eight"><img src="/images/hero_v2_Image_four.png" loading="lazy" alt="Stunning lakeside residence with seamless indoor-outdoor living, showcasing a minimalist design and a tranquil waterfront setting." class="hero-v2-image"></div>
+        </div>
+        <div class="section-heading-block z-index-1">
+          <div class="display-title-block align-center">
+            <div class="overflow-none">
+              <h1 class="display-title text-light one">Discover</h1>
+            </div>
+            <div class="overflow-none">
+              <div class="display-title text-light two">your<span class="text-icon is-home-v2">      </span>dream</div>
+            </div>
+            <div class="overflow-none">
+              <div class="display-title text-light two">property</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-glow-block"><img src="/images/green_blurr_icon.svg" loading="lazy" style="-webkit-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Green Glow Effect" class="section-glow-image one"><img src="/images/violet_blurr_icon.svg" loading="lazy" style="-webkit-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Purple Glow Effect" class="section-glow-image two"></div>
+      </div>
+    </section>
+    <section data-w-id="2fd86989-50a1-8ed2-d45e-034513fff51f" class="about-section-v2">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="about-wrapper z-index-1">
+          <div class="about-section-image-block"><img src="/images/about_section_image.png" loading="lazy" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727.96875px, 939.96875px" srcset="/images/about_section_image-p-500.png 500w, /images/about_section_image-p-800.png 800w, /images/about_section_image.png 1060w" alt="Contemporary architecture featuring a dark, multi-story building with a facade of vertical metal panels and balconies." class="about-image"></div>
+          <div class="about-v2-contents-wrapper">
+            <div data-w-id="8d189095-b9d2-b54c-d43c-d082eb30a08f" class="section-heading-block flex-space-between">
+              <div class="section-title-block max-width-760">
+                <h2 class="section-title text-white">About us</h2>
+              </div>
+              <div class="about-section-right-content">
+                <div class="section-summary-block">
+                  <p data-w-id="1f2160d1-3178-25cd-e4b6-fe7df357b3d4" class="section-summary one">At Zestate, we believe in delivering a seamless real estate experience. Our team of experienced agents and market experts work closely with you to help find or sell properties that fit your needs.</p>
+                </div>
+                <div class="section-button-block">
+                  <a data-w-id="8d189095-b9d2-b54c-d43c-d082eb30a096" style="-webkit-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-10%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" href="/about-us" class="primary-button-wrapper green w-inline-block">
+                    <div class="button-arrow left bg-green">
+                      <div aria-label="button-arrow-icon" class="button-arrow-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                          <path d="M1 1H19M19 1V19M19 1L1 19" stroke="#7065F0" stroke-width="2" stroke-linecap="square"></path>
+                        </svg></div>
+                    </div>
+                    <div class="primary-button bg-green">
+                      <div class="button-text">More about us</div>
+                    </div>
+                    <div class="button-arrow right bg-green">
+                      <div aria-label="button-arrow-icon" class="button-arrow-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                          <path d="M1 1H19M19 1V19M19 1L1 19" stroke="#7065F0" stroke-width="2" stroke-linecap="square"></path>
+                        </svg></div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div data-w-id="fdcbca91-1709-6101-9a7a-873a2731fdc2" style="opacity:0" class="about-center-text-block">
+              <p data-w-id="f3d32a44-fc8e-e453-8470-184b0924a235" class="section-summary two">We understand that finding the perfect property or selling a cherished home is one of life’s major decisions.</p>
+            </div>
+          </div>
+        </div>
+        <div data-w-id="018e656e-b956-e72f-bd30-4a5297ed9955" class="about-v2-image-wrapper"><img src="/images/about_section_image.png" loading="lazy" style="opacity:0" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727.96875px, 939.96875px" alt="Contemporary architecture featuring a dark, multi-story building with a facade of vertical metal panels and balconies." srcset="/images/about_section_image-p-500.png 500w, /images/about_section_image-p-800.png 800w, /images/about_section_image.png 1060w" class="about-v2-image"></div>
+      </div>
+    </section>
+    <section data-w-id="d43ee5ad-d1fe-1c58-2e1c-a15da284edf8" class="stats-section">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="stats-contents-wrapper">
+          <div class="stats-image-block"><img class="stats-image" src="/images/stats_image.png" alt="Low-angle view looking up at several tall skyscrapers under a clear blue sky." style="height:0%" sizes="(max-width: 595px) 100vw, 595px" data-w-id="19fecd3c-c9ec-2716-b753-8e87966b173b" loading="lazy" srcset="/images/stats_image-p-500.png 500w, /images/stats_image.png 595w"></div>
+          <div class="stats-info-block">
+            <div class="section-heading-block">
+              <div class="section-title-block">
+                <h2 class="section-title text-black">Your Trusted <span class="text-purple">Real Estate</span> Advisors</h2>
+                <div class="text-animation-block variant-white"></div>
+              </div>
+            </div>
+            <div data-w-id="6c458541-9d7b-cf68-4c11-f93470106c62" class="stats-counters-wrapper">
+              <div style="-webkit-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="stats-counters-block one">
+                <div class="counter-item">
+                  <div style="-webkit-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train upper">
+                    <h3 class="stat-counter-text">1</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train lower">
+                    <h3 class="stat-counter-text">5</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train upper">
+                    <h3 class="stat-counter-text">0</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">6</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train lower">
+                    <h3 class="stat-counter-text">1</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                    <h3 class="stat-counter-text">5</h3>
+                    <h3 class="stat-counter-text">0</h3>
+                  </div>
+                  <div class="counting-type-block">
+                    <h3 class="stat-counter-text">+</h3>
+                  </div>
+                </div>
+                <div style="width:0px" class="stats-devider"></div>
+                <div class="experience-stats-text-block">
+                  <div class="stats-text">PROPERTY LISTED</div>
+                </div>
+              </div>
+              <div class="stats-counters-block protected-password-title">
+                <div class="counter-item">
+                  <div style="-webkit-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train upper">
+                    <h3 class="stat-counter-text">1</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train lower">
+                    <h3 class="stat-counter-text">5</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">0</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train upper">
+                    <h3 class="stat-counter-text">0</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">6</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train lower">
+                    <h3 class="stat-counter-text">1</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                    <h3 class="stat-counter-text">5</h3>
+                    <h3 class="stat-counter-text">0</h3>
+                  </div>
+                  <div class="counting-type-block">
+                    <h3 class="stat-counter-text">+</h3>
+                  </div>
+                </div>
+                <div style="width:0px" class="stats-devider"></div>
+                <div class="experience-stats-text-block">
+                  <div class="stats-text">happy clients</div>
+                </div>
+              </div>
+              <div style="-webkit-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="stats-counters-block three">
+                <div class="counter-item">
+                  <div style="-webkit-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train upper">
+                    <h3 class="stat-counter-text">5</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">6</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train lower">
+                    <h3 class="stat-counter-text">1</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                    <h3 class="stat-counter-text">5</h3>
+                    <h3 class="stat-counter-text">0</h3>
+                  </div>
+                  <div class="counting-type-block">
+                    <h3 class="stat-counter-text">+</h3>
+                  </div>
+                </div>
+                <div style="width:0px" class="stats-devider"></div>
+                <div class="experience-stats-text-block">
+                  <div class="stats-text">Total agents</div>
+                </div>
+              </div>
+              <div style="-webkit-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="stats-counters-block four">
+                <div class="counter-item">
+                  <div style="-webkit-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train upper">
+                    <h3 class="stat-counter-text">1</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">9</h3>
+                  </div>
+                  <div style="-webkit-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 400%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="stats-counter-train lower">
+                    <h3 class="stat-counter-text">5</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                    <h3 class="stat-counter-text">4</h3>
+                    <h3 class="stat-counter-text">7</h3>
+                    <h3 class="stat-counter-text">8</h3>
+                    <h3 class="stat-counter-text">2</h3>
+                  </div>
+                  <div class="counting-type-block">
+                    <h3 class="stat-counter-text">+</h3>
+                  </div>
+                </div>
+                <div style="width:0px" class="stats-devider"></div>
+                <div class="experience-stats-text-block">
+                  <div class="stats-text">Awards won</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="listing-section section-bottom-radius">
+      <div class="listing-contents-wrapper">
+        <div class="w-layout-blockcontainer main-container w-container">
+          <div class="featured-contents-wrapper">
+            <div class="section-heading-block flex-right-bottom">
+              <div class="section-title-block max-width-650">
+                <h2 class="section-title text-white">Discover Our Featured <span class="text-green">Listings</span></h2>
+              </div>
+              <div class="section-button-block">
+                <a href="/listing" class="primary-button-wrapper green w-inline-block">
+                  <div class="button-arrow left bg-green">
+                    <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                        <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                      </svg></div>
+                  </div>
+                  <div class="primary-button bg-green">
+                    <div class="button-text">View Listings</div>
+                  </div>
+                  <div class="button-arrow right bg-green">
+                    <div aria-label="button-arrow-icon" class="button-arrow-icon is-purple w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" style="display: block;">
+                        <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                      </svg></div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-w-id="d4b8647c-53ea-a331-8a24-fa5bbf2ece36" class="listing-sticky-container">
+          <div class="listing-sticky-block">
+            <div class="w-layout-blockcontainer main-container w-container">
+              <div class="featured-cards-wrapper w-dyn-list">
+                <div data-w-id="d4b8647c-53ea-a331-8a24-fa5bbf2ece3a" role="list" class="featured-cards-block w-dyn-items">
+                  {featured.map((property) => <PropertyCard property={property} variant="home" />)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <FaqSection />
+    <section class="testiomonial-section-v2">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="testiomonial-v2-contents-wrapper">
+          <div class="testimonial-v2-header-wrap">
+            <div class="section-heading-block is-sticky">
+              <div class="section-title-block max-width-500">
+                <h2 class="section-title text-white">What <span class="text-green">Our Clients</span> Are Saying</h2>
+                <div class="text-animation-block"></div>
+              </div>
+            </div>
+          </div>
+          <div class="testiomonial-v2-cards-wrapper">
+            <div data-w-id="72ed2b39-9797-ad7a-d763-58e85f17b223" class="testiomonial-v2-cards-block">
+              <div data-w-id="346e0d26-5afb-5641-db87-2b948e20b2a9" class="testiomonial-card-v2">
+                <div class="testiomonial-summary-block-v2">
+                  <p class="testiomonial-summary-v2">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                </div>
+                <div class="testiomonial-bottom-contents-block-v2">
+                  <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_six.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                  <div class="testiomonial-client-texts-block">
+                    <div class="client-name text-white">Jane Cooper</div>
+                    <div class="client-designation text-white">Businessman</div>
+                  </div>
+                  <div class="testiomonial-icon-block"><img src="/images/testiomonial_message_icon.svg" loading="lazy" alt="A Quote Icon" class="testiomonial-icon"></div>
+                </div>
+              </div>
+              <div class="testiomonial-card-v2 two">
+                <div class="testiomonial-summary-block-v2">
+                  <p class="testiomonial-summary-v2">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                </div>
+                <div class="testiomonial-bottom-contents-block-v2">
+                  <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_six.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                  <div class="testiomonial-client-texts-block">
+                    <div class="client-name text-white">Jane Cooper</div>
+                    <div class="client-designation text-white">Businessman</div>
+                  </div>
+                  <div class="testiomonial-icon-block"><img src="/images/testiomonial_message_icon.svg" loading="lazy" alt="A Quote Icon" class="testiomonial-icon"></div>
+                </div>
+              </div>
+              <div class="testiomonial-card-v2 three">
+                <div class="testiomonial-summary-block-v2">
+                  <p class="testiomonial-summary-v2">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                </div>
+                <div class="testiomonial-bottom-contents-block-v2">
+                  <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_six.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                  <div class="testiomonial-client-texts-block">
+                    <div class="client-name text-white">Jane Cooper</div>
+                    <div class="client-designation text-white">Businessman</div>
+                  </div>
+                  <div class="testiomonial-icon-block"><img src="/images/testiomonial_message_icon.svg" loading="lazy" alt="A Quote Icon" class="testiomonial-icon"></div>
+                </div>
+              </div>
+              <div class="testiomonial-card-v2 four">
+                <div class="testiomonial-summary-block-v2">
+                  <p class="testiomonial-summary-v2">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                </div>
+                <div class="testiomonial-bottom-contents-block-v2">
+                  <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_six.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                  <div class="testiomonial-client-texts-block">
+                    <div class="client-name text-white">Jane Cooper</div>
+                    <div class="client-designation text-white">Businessman</div>
+                  </div>
+                  <div class="testiomonial-icon-block"><img src="/images/testiomonial_message_icon.svg" loading="lazy" alt="A Quote Icon" class="testiomonial-icon"></div>
+                </div>
+              </div>
+              <div class="testiomonial-card-v2 five">
+                <div class="testiomonial-summary-block-v2">
+                  <p class="testiomonial-summary-v2">&quot;Working with Zestate was a game-changer! Their team guided us through every step, from listing to closing, and we got an incredible offer on our home. Highly recommend!&quot;</p>
+                </div>
+                <div class="testiomonial-bottom-contents-block-v2">
+                  <div class="testiomonial-client-image-block"><img src="/images/tesiomonial_client_image_six.png" loading="lazy" alt="Testimonial Reviewer Image" class="testiomonial-client-image"></div>
+                  <div class="testiomonial-client-texts-block">
+                    <div class="client-name text-white">Jane Cooper</div>
+                    <div class="client-designation text-white">Businessman</div>
+                  </div>
+                  <div class="testiomonial-icon-block"><img src="/images/testiomonial_message_icon.svg" loading="lazy" alt="A Quote Icon" class="testiomonial-icon"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="blog-section-v2">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="blog-v2-contents-wrapper">
+          <div class="section-heading-block flex-center">
+            <div class="section-title-block max-width-760">
+              <h2 class="section-title text-black">Stay Informed with <span class="text-purple">Zestate Insights</span></h2>
+              <div class="text-animation-block variant-white"></div>
+            </div>
+          </div>
+          <div class="blogs-collection-list-wrapper w-dyn-list">
+            <div data-w-id="3d9e6cc5-32f5-69cb-c928-45d734f6a033" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" role="list" class="blogs-v2-cards-block w-dyn-items">
+              {posts.map((post) => <BlogCard post={post} />)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <Cta />
+  </main>
+
+</BaseLayout>

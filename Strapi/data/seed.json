@@ -1,0 +1,1359 @@
+{
+  "blogCategories": [
+    {
+      "name": "Business",
+      "slug": "business"
+    },
+    {
+      "name": "Buying Tips",
+      "slug": "buying-tips"
+    },
+    {
+      "name": "Selling Strategies",
+      "slug": "selling-strategies"
+    },
+    {
+      "name": "Market Insights",
+      "slug": "market-insights"
+    },
+    {
+      "name": "Home Inspiration",
+      "slug": "home-inspiration"
+    },
+    {
+      "name": "Investment Advice",
+      "slug": "investment-advice"
+    }
+  ],
+  "propertyTypes": [
+    {
+      "name": "Office space",
+      "slug": "office-space"
+    },
+    {
+      "name": "Commercial",
+      "slug": "commercial"
+    },
+    {
+      "name": "Residential",
+      "slug": "residential"
+    },
+    {
+      "name": "Apartment",
+      "slug": "apartment"
+    }
+  ],
+  "propertyLocations": [
+    {
+      "name": "San Francisco",
+      "slug": "san-francisco"
+    },
+    {
+      "name": "New york",
+      "slug": "new-york"
+    },
+    {
+      "name": "Los Angelas",
+      "slug": "los-angelas"
+    },
+    {
+      "name": "Miami",
+      "slug": "miami"
+    }
+  ],
+  "priceRanges": [
+    {
+      "name": "500K Up",
+      "slug": "500k-up"
+    },
+    {
+      "name": "100k - 500K",
+      "slug": "100k---500k"
+    },
+    {
+      "name": "50K - 100k",
+      "slug": "50k---100k"
+    },
+    {
+      "name": "10K - 50k",
+      "slug": "10k---50k"
+    }
+  ],
+  "agents": [
+    {
+      "name": "David Backham",
+      "slug": "david-backham-agent",
+      "photo": "agent_image_one.png",
+      "designation": "Real Estate Agent",
+      "email": "david.backham@example.com",
+      "phone": "+1-555-123-4567",
+      "bio": "With over 10 years of experience in the real estate industry, david backham has established herself as a trusted advisor for luxury home buyers and investors. Her deep market knowledge, negotiation skills, and dedication to her clients make her a standout professional in the field.",
+      "linkedinUrl": "https://linkedin.com",
+      "instagramUrl": "https://instagram.com"
+    },
+    {
+      "name": "John Smith",
+      "slug": "john-smith-agent",
+      "photo": "agent_image_two.png",
+      "designation": "Real Estate Consultant",
+      "email": "john.smith@example.com",
+      "phone": "+1-555-234-5678",
+      "bio": "With a solid background in real estate, John Smith has been helping clients navigate the market for over 8 years. His expertise in property valuation and market trends allows him to provide valuable insights to buyers and sellers alike.",
+      "linkedinUrl": "https://linkedin.com",
+      "instagramUrl": "https://instagram.com"
+    },
+    {
+      "name": "Michael Johnson",
+      "slug": "michael-johnson-agent",
+      "photo": "agent_image_three.png",
+      "designation": "Senior Real Estate Advisor",
+      "email": "michael.johnson@example.com",
+      "phone": "+1-555-345-6789",
+      "bio": "Michael Johnson brings over 12 years of experience in the real estate sector, specializing in residential properties. His commitment to client satisfaction and his strategic approach to marketing properties have earned him a loyal clientele.",
+      "linkedinUrl": "https://linkedin.com",
+      "instagramUrl": "https://instagram.com"
+    },
+    {
+      "name": "Robert Brown",
+      "slug": "robert-brown-agent",
+      "photo": "agent_image_four.png",
+      "designation": "Real Estate Specialist",
+      "email": "robert.brown@example.com",
+      "phone": "+1-555-456-7890",
+      "bio": "With a passion for real estate and a keen eye for detail, Robert Brown has been in the industry for over 9 years. His ability to connect with clients and understand their needs has made him a preferred choice for many home buyers.",
+      "linkedinUrl": "https://linkedin.com",
+      "instagramUrl": "https://instagram.com"
+    }
+  ],
+  "properties": [
+    {
+      "name": "Vine Drive Residence",
+      "slug": "vine-drive-residence",
+      "address": "8105 Larry Dr. Lorington NJ 11207",
+      "description": "Vine Drive Residence is a modern apartment located in a serene neighborhood, offering a perfect blend of comfort and convenience. This property features spacious living areas and is ideal for families or individuals seeking a peaceful retreat.",
+      "largeImage": "property_image_one.png",
+      "smallImage": "property_small_image_one.png",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "squareFootage": "1,500 sq. ft.",
+      "parking": "Available",
+      "price": "$80,000 USD",
+      "propertyType": "residential",
+      "location": "new-york",
+      "priceRange": "50k---100k",
+      "agent": "david-backham-agent"
+    },
+    {
+      "name": "Maple Street Condo",
+      "slug": "maple-street-condo",
+      "address": "8105 Larry Dr. Lorington NJ 11207",
+      "description": "The Maple Street Condo offers a contemporary living experience with easy access to local amenities. This property is designed for those who appreciate modern architecture and a vibrant community atmosphere.",
+      "largeImage": "property_image_two.png",
+      "smallImage": "property_small_image_two.png",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "squareFootage": "1,200 sq. ft.",
+      "parking": "Included",
+      "price": "$150,000 USD",
+      "propertyType": "commercial",
+      "location": "new-york",
+      "priceRange": "100k---500k",
+      "agent": "john-smith-agent"
+    },
+    {
+      "name": "Oak Park Townhouse",
+      "slug": "oak-park-townhouse",
+      "address": "456 Oak Park Ave. Lorington NJ 11207",
+      "description": "Oak Park Townhouse is a charming property that combines classic design with modern amenities. It features a cozy backyard and is perfect for families looking for a welcoming home.",
+      "largeImage": "property_image_three.png",
+      "smallImage": "property_small_image_three.png",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "squareFootage": "2,000 sq. ft.",
+      "parking": "Garage available",
+      "price": "$250,000 USD",
+      "propertyType": "commercial",
+      "location": "san-francisco",
+      "priceRange": "10k---50k",
+      "agent": "michael-johnson-agent"
+    },
+    {
+      "name": "Sunset View Apartment",
+      "slug": "sunset-view-apartment",
+      "address": "789 Sunset Blvd. Lorington NJ 11207",
+      "description": "Enjoy breathtaking views from the Sunset View Apartment. This property boasts large windows that fill the space with natural light and offers a luxurious living experience in a prime location.",
+      "largeImage": "property_image_four.png",
+      "smallImage": "property_small_image_four.png",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "squareFootage": "1,000 sq. ft.",
+      "parking": "Street parking available",
+      "price": "$120,000 USD",
+      "propertyType": "office-space",
+      "location": "los-angelas",
+      "priceRange": "100k---500k",
+      "agent": "david-backham-agent"
+    },
+    {
+      "name": "Riverfront Bungalow",
+      "slug": "riverfront-bungalow",
+      "address": "321 River Rd. Lorington NJ 11207",
+      "description": "The Riverfront Bungalow is a unique property that offers a tranquil setting by the water. It features a spacious deck and is perfect for those who enjoy outdoor living and nature.",
+      "largeImage": "property_image_two.png",
+      "smallImage": "property_small_image_two.png",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "squareFootage": "1,800 sq. ft.",
+      "parking": "Available",
+      "price": "$200,000 USD",
+      "propertyType": "commercial",
+      "location": "miami",
+      "priceRange": "500k-up",
+      "agent": "michael-johnson-agent"
+    },
+    {
+      "name": "Sunny Retreat",
+      "slug": "sunny-retreat",
+      "address": "654 Hilltop Dr. Lorington NJ 11207",
+      "description": "Hilltop Villa is an exquisite property that offers stunning panoramic views. This luxurious home is designed for those who appreciate elegance and comfort in a peaceful environment.",
+      "largeImage": "property_image_one.png",
+      "smallImage": "property_small_image_one.png",
+      "bedrooms": 5,
+      "bathrooms": 4,
+      "squareFootage": "3,500 sq. ft.",
+      "parking": "Private parking available",
+      "price": "$500,000 USD",
+      "propertyType": "apartment",
+      "location": "new-york",
+      "priceRange": "100k---500k",
+      "agent": "david-backham-agent"
+    }
+  ],
+  "blogPosts": [
+    {
+      "title": "Guidance on property investments for long-term growth.",
+      "slug": "guidance-on-property-investments-for-long-term-growth",
+      "date": "2025-08-02",
+      "readTime": "04 min read",
+      "thumbnail": "blog_image_five.webp",
+      "coverImage": "blog_image_five.webp",
+      "content": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Encompass values and that contribute."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, to. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Realizing the Impact in Practice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "name": "blog_details_iamge.png",
+            "alternativeText": "__wf_reserved_inherit"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Practical Tips for Implementation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed qu. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut al. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatu"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Conclusion:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        }
+      ],
+      "category": "business",
+      "author": "robert-brown-agent",
+      "featuredOnHome": false,
+      "highlighted": false
+    },
+    {
+      "title": "Real Estate Trends to Watch in 2024",
+      "slug": "real-estate-trends-to-watch-in-2024",
+      "date": "2025-08-02",
+      "readTime": "04 min read",
+      "thumbnail": "blog_image_four.webp",
+      "coverImage": "blog_image_four.webp",
+      "content": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Encompass values and that contribute."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, to. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Realizing the Impact in Practice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "name": "blog_details_iamge.png",
+            "alternativeText": "__wf_reserved_inherit"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Practical Tips for Implementation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed qu. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut al. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatu"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Conclusion:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        }
+      ],
+      "category": "home-inspiration",
+      "author": "john-smith-agent",
+      "featuredOnHome": false,
+      "highlighted": false
+    },
+    {
+      "title": "Buying vs. Renting – What’s the Right Choice for You?",
+      "slug": "buying-vs-renting---whats-the-right-choice-for-you",
+      "date": "2025-08-02",
+      "readTime": "04 min read",
+      "thumbnail": "blog_image_three.png",
+      "coverImage": "blog_large_image_three.png",
+      "content": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Encompass values and that contribute."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, to. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Realizing the Impact in Practice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "name": "blog_details_iamge.png",
+            "alternativeText": "__wf_reserved_inherit"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Practical Tips for Implementation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed qu. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut al. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatu"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Conclusion:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        }
+      ],
+      "category": "investment-advice",
+      "author": "david-backham-agent",
+      "featuredOnHome": false,
+      "highlighted": false
+    },
+    {
+      "title": "Selling Your Home? Here’s How to Increase Its Value",
+      "slug": "selling-your-home-heres-how-to-increase-its-value",
+      "date": "2025-08-02",
+      "readTime": "04 min read",
+      "thumbnail": "blog_image_two.png",
+      "coverImage": "blog_large_image_two.png",
+      "content": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Encompass values and that contribute."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, to. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Realizing the Impact in Practice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "name": "blog_details_iamge.png",
+            "alternativeText": "__wf_reserved_inherit"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Practical Tips for Implementation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed qu. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut al. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatu"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Conclusion:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        }
+      ],
+      "category": "selling-strategies",
+      "author": "robert-brown-agent",
+      "featuredOnHome": false,
+      "highlighted": false
+    },
+    {
+      "title": "5 Essential Strategies to Enhance Your Home’s Market Value",
+      "slug": "5-tips-to-maximize-your-homes-selling-price",
+      "date": "2025-08-15",
+      "readTime": "04 min read",
+      "thumbnail": "blog_image_one.png",
+      "coverImage": "blog_large_image_one.png",
+      "content": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Encompass values and that contribute."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, to. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Realizing the Impact in Practice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "name": "blog_details_iamge.png",
+            "alternativeText": "__wf_reserved_inherit"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Practical Tips for Implementation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed qu. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut al. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatu"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Conclusion:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        }
+      ],
+      "category": "buying-tips",
+      "author": "michael-johnson-agent",
+      "featuredOnHome": true,
+      "highlighted": false
+    },
+    {
+      "title": "Essential advice for first-time and experienced buyers.",
+      "slug": "essential-advice-for-first-time-and-experienced-buyers",
+      "date": "2025-08-02",
+      "readTime": "04 min read",
+      "thumbnail": "blog_image_five.png",
+      "coverImage": "blog_image_five.png",
+      "content": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Encompass values and that contribute."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, to. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Realizing the Impact in Practice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo con. Duis aute irure dolor in reprehenderit."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "name": "blog_details_iamge.png",
+            "alternativeText": "__wf_reserved_inherit"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Practical Tips for Implementation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed qu. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut al. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatu"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Conclusion:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatu. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es. Sed ut perspiciatis unde omnis iste natus error sit."
+            }
+          ]
+        }
+      ],
+      "category": "buying-tips",
+      "author": "john-smith-agent",
+      "featuredOnHome": false,
+      "highlighted": true
+    },
+    {
+      "title": "Understanding the Home Buying Process",
+      "slug": "understanding-the-home-buying-process",
+      "date": "2025-08-15",
+      "readTime": "04 min read",
+      "thumbnail": "blog_large_image_one.webp",
+      "coverImage": "blog_large_image_one.webp",
+      "content": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Navigating the Journey of Home Ownership"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Buying a home is one of the most significant decisions you will make in your life. It involves a series of steps that can be overwhelming if you are not prepared. From understanding your financial situation to closing the deal, each phase requires careful consideration and planning. This guide aims to simplify the home buying process and provide you with the essential knowledge needed to make informed decisions."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Step 1: Assess Your Financial Health"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Before you start looking for a home, it is crucial to evaluate your financial health. This includes checking your credit score, determining your budget, and understanding the costs associated with buying a home, such as down payments, closing costs, and ongoing maintenance expenses. A clear financial picture will help you set realistic expectations and avoid potential pitfalls."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Step 2: Get Pre-Approved for a Mortgage"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Once you have a budget in mind, the next step is to get pre-approved for a mortgage. This process involves a lender reviewing your financial information to determine how much they are willing to lend you. A pre-approval not only gives you a better idea of your price range but also strengthens your position when making an offer on a home."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Step 3: Start House Hunting"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "With your pre-approval in hand, you can begin your search for the perfect home. Consider your needs and preferences, such as location, size, and amenities. Working with a real estate agent can be beneficial, as they can provide valuable insights and help you navigate the market."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Step 4: Make an Offer"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Once you find a home that meets your criteria, it’s time to make an offer. Your real estate agent can assist you in crafting a competitive offer based on market conditions and comparable sales in the area. Be prepared for negotiations, as the seller may counter your offer."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "‍"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Step 5: Closing the Deal"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "After your offer is accepted, the closing process begins. This involves finalizing your mortgage, conducting inspections, and completing necessary paperwork. It’s essential to stay organized and communicate with your lender and real estate agent throughout this phase to ensure a smooth closing."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "text": "Conclusion:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Understanding the home buying process can empower you to make informed decisions and navigate the complexities of purchasing a home. By following these steps and seeking professional guidance, you can turn your dream of home ownership into a reality."
+            }
+          ]
+        }
+      ],
+      "category": "market-insights",
+      "author": "david-backham-agent",
+      "featuredOnHome": false,
+      "highlighted": false
+    }
+  ]
+}

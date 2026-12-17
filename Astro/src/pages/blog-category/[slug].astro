@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cta from '../../components/Cta.astro';
+import BlogListing from '../../components/blog/BlogListing.astro';
+import { getBlogCategories, getPosts, type Post, type Term } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const featured = posts.find((p) => p.highlighted) ?? posts[0];
+  return (await getBlogCategories()).map((category) => ({
+    params: { slug: category.slug },
+    // As on the blog page, the highlighted article is shown in the hero and left out of the grid.
+    props: { category, featured, posts: posts.filter((p) => p.category?.slug === category.slug && p !== featured) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { category, featured, posts } = Astro.props as { category: Term; featured: Post | undefined; posts: Post[] };
+---
+
+<BaseLayout pageId="67505054e78a9b4f4b38f331" navVariant="black" title={`${category.name} – Zestate Blog`} description={`${category.name} articles from the Zestate real estate blog.`}>
+  <div class="main">
+    <BlogListing
+      featured={featured}
+      posts={posts}
+      ids={{ featured: '6e25c1d8-b40f-ac43-98b2-4b3963dae32d', filters: '2ff792f1-b909-40cc-2c83-181837469d67', list: '2ff792f1-b909-40cc-2c83-181837469d71' }}
+    />
+    <Cta />
+  </div>
+</BaseLayout>

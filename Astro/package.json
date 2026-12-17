@@ -1,0 +1,19 @@
+{
+  "name": "zestate-astro-theme",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "snapshot": "node --env-file-if-exists=.env scripts/strapi-snapshot.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

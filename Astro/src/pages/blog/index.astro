@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cta from '../../components/Cta.astro';
+import BlogListing from '../../components/blog/BlogListing.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+// The hero shows the article marked "highlighted" in Strapi; the grid lists the others.
+const featured = posts.find((p) => p.highlighted) ?? posts[0];
+const rest = posts.filter((p) => p !== featured);
+---
+
+<BaseLayout pageId="675144177edcd15f95269505" navVariant="black" title="Blog – Zestate" description="Real estate insights, buying tips, selling strategies and market news from the Zestate team.">
+  <div class="main">
+    <BlogListing
+      featured={featured}
+      posts={rest}
+      ids={{ featured: 'c8dc4ac5-f83d-c7c0-a9b2-f3d41d7e8bd8', featuredText: 'w-node-c8dc4ac5-f83d-c7c0-a9b2-f3d41d7e8bdb-95269505', filters: 'e3166646-b2b8-8916-a39f-784263878b3e', list: '8beee44a-5d97-5b01-d7e1-58728d12093c' }}
+    />
+    <Cta />
+  </div>
+</BaseLayout>

@@ -1,0 +1,98 @@
+---
+import menu from '../config/menu.json';
+import config from '../config/config.json';
+import { currentAttrs } from '../lib/utils';
+import { getFirstPaths } from '../lib/content';
+
+interface Props {
+  /** "base" = white logo over a dark hero, "black" = dark logo on light pages. */
+  variant?: 'base' | 'black';
+}
+
+const { variant = 'base' } = Astro.props;
+const path = Astro.url.pathname;
+const firstPaths = await getFirstPaths();
+// The Webflow component variant class that swaps the logo colours.
+const logoVariant = variant === 'black' ? ' w-variant-4c98d497-5bc9-a509-b054-40b3012d4076' : '';
+
+type MenuLink = { label: string; href?: string; firstOf?: string };
+type MenuItem = MenuLink & { children?: MenuLink[]; pages?: boolean };
+
+const hrefOf = (link: MenuLink) => link.href ?? firstPaths[link.firstOf as keyof typeof firstPaths] ?? '/';
+const columns = (menu.columns as MenuItem[][]).map((column) =>
+  column.map((item) => ({
+    ...item,
+    children: item.children?.map((child) => ({ ...child, href: hrefOf(child) })),
+  })),
+);
+const brand = currentAttrs('/', path, 'brand w-inline-block');
+const { designBy, poweredBy } = config.credits;
+---
+
+<section data-wf--nav--variant={variant} class="nav-section">
+  <div class="nav-wrapper">
+    <div class="w-layout-blockcontainer main-container w-container">
+      <nav class="nav" aria-label="Main">
+        <div class="nav-contents-wrap">
+          <a {...brand} aria-label={`${config.site.name} home`}><img loading="lazy" src="/images/zestate_brand_logo.svg" alt="" class={`logo white${logoVariant}`} /><img loading="lazy" src="/images/zestate_black_logo.svg" alt="" class={`logo black${logoVariant}`} /></a>
+          <div class="nav-humber-block">
+            <div class="humber" role="button" tabindex="0" aria-label="Open menu">
+              <div class="humber-liner-block">
+                <div class="nav-humber-liner one"></div>
+                <div class="nav-humber-liner two"></div>
+                <div class="nav-humber-liner three"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="nav-menu">
+    <div class="w-layout-blockcontainer main-container w-container">
+      <div class="nav-menu-contents-wrapper">
+        <div class="nav-menu-grid">
+          {
+            columns.map((column) => (
+              <div class="nav-menu-options-wrapper">
+                {column.map((item) =>
+                  item.children ? (
+                    <div data-delay="400" data-hover="true" class="menu-item-block menu-dropdown-wrapper w-dropdown">
+                      <div class="menu-item-text-wrapper w-dropdown-toggle">
+                        <div class="nav-item-circle" />
+                        <div class="nav-menu-text-large heading-md">{item.label}</div>
+                      </div>
+                      <nav class="menu-item-dropdown-list w-dropdown-list">
+                        <div class="dropdown-item-wrapper">
+                          <div class={item.pages ? 'dropdown-item-block is-pages' : 'dropdown-item-block'}>
+                            {item.children.map((child) => (
+                              <a {...currentAttrs(child.href, path, 'dropdown-link heading-extra-sm w-dropdown-link')}>{child.label}</a>
+                            ))}
+                          </div>
+                        </div>
+                      </nav>
+                    </div>
+                  ) : (
+                    <a {...currentAttrs(item.href!, path, 'menu-item-block w-inline-block')}>
+                      <div class="nav-item-circle" />
+                      <div class="menu-item-text-wrapper">
+                        <div class="nav-menu-text-large heading-md">{item.label}</div>
+                      </div>
+                    </a>
+                  ),
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <div class="nav-menu-bottom-contents-wrapper">
+      <div class="nav-menu-image-block"><img loading="lazy" src="/images/nav_menu_small_image_one.png" alt="Modern apartment building with unique architectural details and streetlights in the foreground." class="nav-menu-image" /></div>
+      <div class="nav-menu-botton-text-link-block">
+        <div class="nav-menu-bottom-text">Design by <a href={designBy.url} target="_blank" rel="noopener" class="nav-menu-bottom-link-text">{designBy.label}</a> - Powered by <a href={poweredBy.url} target="_blank" rel="noopener" class="nav-menu-bottom-link-text">{poweredBy.label}</a></div>
+      </div>
+      <div class="nav-menu-image-block"><img loading="lazy" src="/images/nav_menu_small_image_two.png" alt="High-rise residential building in a bustling urban environment." class="nav-menu-image" /></div>
+    </div>
+  </div>
+</section>

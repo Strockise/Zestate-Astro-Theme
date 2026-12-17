@@ -1,0 +1,44 @@
+---
+import { paths, type Agent } from '../../lib/content';
+import LinkedinIcon from '../icons/LinkedinIcon.astro';
+import InstagramIcon from '../icons/InstagramIcon.astro';
+
+interface Props {
+  agent: Agent;
+  /** "icons" = inline SVG icons (agents page), "images" = image icons (about page). */
+  variant?: 'icons' | 'images';
+}
+
+const { agent, variant = 'icons' } = Astro.props;
+const photo = agent.photo;
+---
+
+<div role="listitem" class="agents-colletion-item w-dyn-item">
+  <div class="agents-card is-on-agents-page">
+    <div class="agents-image-block">{photo && <img src={photo.src} srcset={photo.srcset} sizes={photo.srcset ? '(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px' : undefined} loading="lazy" alt={photo.alt} class="agents-image" />}</div>
+    <div class="agent-info-block">
+      <div class="agent-name">{agent.name}</div>
+      <div class="agent-designation">Agent</div>
+    </div>
+    <div class="agent-social-meadia-wrapper">
+      {
+        variant === 'icons' ? (
+          <>
+            <a href={agent.linkedinUrl} target="_blank" rel="noopener" aria-label={`${agent.name} on LinkedIn`} class="agent-social-meadia-block w-inline-block">
+              <div class="agent-social-meadia-icon w-embed"><LinkedinIcon /></div>
+            </a>
+            <a href={agent.instagramUrl} target="_blank" rel="noopener" aria-label={`${agent.name} on Instagram`} class="agent-social-meadia-block w-inline-block">
+              <div class="agent-social-meadia-icon w-embed"><InstagramIcon /></div>
+            </a>
+          </>
+        ) : (
+          <>
+            <a href={agent.linkedinUrl} target="_blank" rel="noopener" class="agent-social-meadia-block one w-inline-block"><img src="/images/linkedin.svg" loading="lazy" alt="LinkedIn Icon" class="agent-social-meadia-icon" /></a>
+            <a href={agent.instagramUrl} target="_blank" rel="noopener" class="agent-social-meadia-block two w-inline-block"><img src="/images/instagram.svg" loading="lazy" alt="Instagram Icon" class="agent-social-meadia-icon" /></a>
+          </>
+        )
+      }
+    </div>
+    <a href={paths.agent(agent.slug)} aria-label={`View ${agent.name}`} class="agent-card-link-block w-inline-block"></a>
+  </div>
+</div>

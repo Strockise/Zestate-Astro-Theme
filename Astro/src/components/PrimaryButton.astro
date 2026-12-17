@@ -1,0 +1,34 @@
+---
+import { currentAttrs } from '../lib/utils';
+
+interface Props {
+  href: string;
+  label: string;
+  /** Modifier on the wrapper, e.g. "green", "white", "is-no-color". */
+  variant?: string;
+  /** Background class of the arrows and the label, e.g. "bg-green". */
+  bg?: string;
+  /** Purple arrow icons (most buttons); the featured blog card uses the default colour. */
+  purpleIcon?: boolean;
+}
+
+const { href, label, variant = 'green', bg = 'bg-green', purpleIcon = true } = Astro.props;
+const iconClass = purpleIcon ? 'button-arrow-icon is-purple w-embed' : 'button-arrow-icon w-embed';
+const link = currentAttrs(href, Astro.url.pathname, `primary-button-wrapper ${variant} w-inline-block`);
+---
+
+<a {...link}>
+  <div class={`button-arrow left ${bg}`}>
+    <div aria-hidden="true" class={iconClass}><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="display: block;">
+        <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+      </svg></div>
+  </div>
+  <div class={`primary-button ${bg}`}>
+    <div class="button-text">{label}</div>
+  </div>
+  <div class={`button-arrow right ${bg}`}>
+    <div aria-hidden="true" class={iconClass}><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" style="display: block;">
+        <path d="M1 1H19M19 1V19M19 1L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+      </svg></div>
+  </div>
+</a>

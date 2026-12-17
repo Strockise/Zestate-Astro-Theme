@@ -1,0 +1,41 @@
+---
+import menu from '../config/menu.json';
+import config from '../config/config.json';
+import { currentAttrs } from '../lib/utils';
+
+const path = Astro.url.pathname;
+const { designBy, poweredBy } = config.credits;
+---
+
+<footer>
+  <section data-w-id="954caa4f-5fe7-c409-0733-e0e9caafc119" class="footer-section">
+    <div class="w-layout-blockcontainer main-container w-container">
+      <div class="footer-contents-wrapper">
+        <div class="footer-options-block-wrapper">
+          {
+            menu.footer.main.map((link) => (
+              <div class="footer-options-block">
+                <a {...currentAttrs(link.href, path, 'footer-option')}>{link.label}</a>
+              </div>
+            ))
+          }
+        </div>
+        <a {...currentAttrs('/', path, 'footer-brand-block w-inline-block')} aria-label={`${config.site.name} home`}><img src="/images/footer_brand.svg" loading="lazy" alt="Brand Logo Named Zestate With Purple And White Gradient" class="footer-brand-image" /></a>
+        <div class="footer-bottom-contents-block">
+          <div class="footer-options-block">
+            <div class="footer-option-text">Design by <a href={designBy.url} class="footer-link-text">{designBy.label}</a> - Powered by <a href={poweredBy.url} class="footer-link-text">{poweredBy.label}</a></div>
+          </div>
+          <div class="footer-options-wrapper">
+            {
+              menu.footer.bottom.map((link) => (
+                <div class="footer-options-block">
+                  <a {...currentAttrs(link.href, path, 'footer-option')}>{link.label}</a>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</footer>

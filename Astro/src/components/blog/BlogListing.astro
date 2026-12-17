@@ -1,0 +1,110 @@
+---
+/** Hero with the highlighted article + category filter + article grid. Used by /blog and /blog-category/[slug]. */
+import BlogCard from '../cards/BlogCard.astro';
+import PrimaryButton from '../PrimaryButton.astro';
+import { getBlogCategories, paths, type Post } from '../../lib/content';
+import { currentAttrs } from '../../lib/utils';
+import { ix, CMS_IMAGE_SIZES } from '../../lib/ix';
+
+interface Props {
+  featured: Post | undefined;
+  posts: Post[];
+  /** Interaction ids of the original page (keep them: the animations are keyed by them). */
+  ids: { featured: string; featuredText?: string; filters: string; list: string };
+}
+
+const { featured, posts, ids } = Astro.props;
+const categories = await getBlogCategories();
+const path = Astro.url.pathname;
+const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toUpperCase();
+---
+
+<section class="blog-hero-section page-top-gap">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-hero-contents-wrapper">
+      <div class="section-heading-block">
+        <div class="display-title-block">
+          <div class="overflow-none">
+            <h1 class="display-title one"><span class="text-purple">Insights</span> from the</h1>
+          </div>
+          <div class="overflow-none">
+            <div class="display-title two">people who know</div>
+          </div>
+          <div class="overflow-none">
+            <div class="display-title three">property</div>
+          </div>
+        </div>
+      </div>
+      {
+        featured && (
+          <div class="highlighted-blog-collection-list-wrapper w-dyn-list">
+            <div role="list" class="highlighted-blog-collection-list w-dyn-items">
+              <div role="listitem" class="highlighted-blog-collection-item w-dyn-item">
+                <div data-w-id={ids.featured} class="featured-blog-card">
+                  <a href={paths.post(featured.slug)} class="featured-blog-image-block w-inline-block">
+                    {featured.thumbnail && <img src={featured.thumbnail.src} srcset={featured.thumbnail.srcset} sizes={featured.thumbnail.srcset ? CMS_IMAGE_SIZES : undefined} loading="eager" style={ix.zeroDeg} alt={featured.thumbnail.alt} class="blog-image" />}
+                  </a>
+                  <div id={ids.featuredText} class="featured-blog-texts-block">
+                    <div class="featured-blog-top-contents-block">
+                      <div class="blog-info-text text-green">FEATURED</div>
+                      <div class="featured-blog-info-block">
+                        <div class="blog-info-text">{shortDate(featured.date)}</div>
+                        <div class="blog-dot bg-green" />
+                        {featured.category && <a href={paths.category(featured.category.slug)} class="blog-category-text is-highlighted-card">{featured.category.name}</a>}
+                      </div>
+                    </div>
+                    <a href={paths.post(featured.slug)} class="featured-blog-title-block w-inline-block">
+                      <div class="blog-title heading-sm">{featured.title}</div>
+                    </a>
+                    <div class="section-button-block">
+                      <PrimaryButton href={paths.post(featured.slug)} label="Read more" purpleIcon={false} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+<section class="all-blogs-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="all-blogs-contents-wrapper">
+      <div class="section-heading-block flex-center">
+        <div class="section-title-block">
+          <h2 class="section-title text-black">All <span class="text-purple">articles</span></h2>
+          <div class="text-animation-block variant-white"></div>
+        </div>
+      </div>
+      <div data-w-id={ids.filters} style="opacity:0" class="blog-category-block">
+        <div class="blog-collection-list-wrapper w-dyn-list">
+          <div role="list" class="blog-category-collection-list w-dyn-items">
+            {
+              categories.map((category, i) => (
+                <div role="listitem" class="blog-category-collection-item w-dyn-item">
+                  <a {...currentAttrs('/blog', path, i === 0 ? 'blog-category w-button' : 'blog-category w-condition-invisible w-button')}>All</a>
+                  <a {...currentAttrs(paths.category(category.slug), path, 'blog-category w-button')}>{category.name}</a>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+      <div data-w-id={ids.list} style="opacity:0" class="blog-collection-list-wrapper w-dyn-list">
+        {
+          posts.length ? (
+            <div role="list" class="blogs-v2-cards-block w-dyn-items">
+              {posts.map((post) => <BlogCard post={post} blogPage dotClass="bg-purple" />)}
+            </div>
+          ) : (
+            <div class="w-dyn-empty">
+              <div>No items found.</div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

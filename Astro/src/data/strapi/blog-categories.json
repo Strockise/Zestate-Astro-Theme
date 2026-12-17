@@ -1,0 +1,38 @@
+[
+  {
+    "id": 12,
+    "documentId": "cwfcv59yv3zzvcy22zcaxm2w",
+    "name": "Investment Advice",
+    "slug": "investment-advice"
+  },
+  {
+    "id": 10,
+    "documentId": "u88xid66zyxx2r6glk7lgy03",
+    "name": "Home Inspiration",
+    "slug": "home-inspiration"
+  },
+  {
+    "id": 8,
+    "documentId": "q395xcmzis58p15lxk9a7emx",
+    "name": "Market Insights",
+    "slug": "market-insights"
+  },
+  {
+    "id": 6,
+    "documentId": "l6hlom6hx3rcoex3spgqas5a",
+    "name": "Selling Strategies",
+    "slug": "selling-strategies"
+  },
+  {
+    "id": 4,
+    "documentId": "zlcm4w3ehpss9papiujg29ap",
+    "name": "Buying Tips",
+    "slug": "buying-tips"
+  },
+  {
+    "id": 2,
+    "documentId": "np5t8ey9a1lxtf93hk9ntgm7",
+    "name": "Business",
+    "slug": "business"
+  }
+]

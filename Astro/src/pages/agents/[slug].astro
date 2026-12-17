@@ -1,0 +1,58 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cta from '../../components/Cta.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { getAgents, type Agent } from '../../lib/content';
+import { CMS_IMAGE_SIZES } from '../../lib/ix';
+
+export const getStaticPaths = (async () => (await getAgents()).map((agent) => ({ params: { slug: agent.slug }, props: { agent } }))) satisfies GetStaticPaths;
+
+const { agent } = Astro.props as { agent: Agent };
+
+// Initial states for the page-load/scroll interactions (from the original page <head>).
+const ixStyles = "@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id=\"1051e857-7644-56ff-2a64-a5a59c3e8127\"] {-webkit-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}}";
+---
+
+<BaseLayout pageId="6752c5873ced9ee7b805c96f" navVariant="black" title={`${agent.name} – ${agent.designation} – Zestate`} description={agent.bio.slice(0, 155)} image={agent.photo?.src} ixStyles={ixStyles}>
+  <main class="main">
+    <section data-w-id="42c766eb-64b5-cc33-eedd-8e8691098826" class="agent-details-section page-top-gap">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="agent-details-contents-wrapper">
+          <div class="agent-details-info-block">
+            <div data-w-id="d48450aa-3419-76be-74a3-bd61cf9be122" class="agent-details-texts-block">
+              <div class="section-heading-block">
+                <div class="display-title-block">
+                  <div class="overflow-none">
+                    <h1 class="display-title one">{agent.name}</h1>
+                  </div>
+                </div>
+                <p style="-webkit-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="agent-designation">{agent.designation}</p>
+              </div>
+              <div class="agent-details-cotact-wrapper">
+                <a style="opacity:0;-webkit-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" href={`mailto:${agent.email}`} class="agent-details-cotact-block one w-inline-block"><img src="/images/mail.svg" loading="lazy" alt="Mail Icon" class="agent-contact-icon">
+                  <div class="agent-contact-link-text">{agent.email}</div>
+                </a>
+                <a style="opacity:0;-webkit-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" href={`tel:${agent.phone.replace(/[^+\d]/g, "")}`} class="agent-details-cotact-block two w-inline-block"><img src="/images/call.svg" loading="lazy" alt="Phone Call Icon" class="agent-contact-icon">
+                  <div class="agent-contact-link-text">{agent.phone}</div>
+                </a>
+              </div>
+              <div style="opacity:0;-webkit-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="agent-details-social-meadia-wrapper">
+                <a href={agent.linkedinUrl} target="_blank" rel="noopener" class="agent-social-meadia-block w-inline-block"><img src="/images/linkedin.svg" loading="lazy" alt="LinkedIn Icon" class="agent-social-meadia-icon"></a>
+                <a href={agent.instagramUrl} target="_blank" rel="noopener" class="agent-social-meadia-block w-inline-block"><img src="/images/instagram.svg" loading="lazy" alt="Instagram Icon" class="agent-social-meadia-icon"></a>
+              </div>
+            </div>
+            <div data-w-id="6a332df9-19cc-b634-c393-2734da833ff8" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="agent-details-image-block"><img src={agent.photo?.src} srcset={agent.photo?.srcset} sizes={agent.photo?.srcset ? CMS_IMAGE_SIZES : undefined} loading="lazy" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt={agent.photo?.alt ?? ""} class="agents-image z-index-1" /><img src="/images/layer_blurr.png" loading="lazy" style="-webkit-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Green Glow Effect" class="agent-bg-blurr"></div>
+          </div>
+          <div data-w-id="d4ed5ab6-aa80-90b7-c69c-96c88e6f3059" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="agent-details-summary-block">
+            <p class="agent-details-summary">{agent.bio}</p>
+            <div class="agent-deails-summary-image-wrapper"><img src="/images/agent_details_image_sm.png" loading="lazy" data-w-id="1051e857-7644-56ff-2a64-a5a59c3e8127" alt="Victorian-style homes with detailed trim and gabled roofs, partially obscured by trees." class="agent-deails-summary-image"></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-glow-block"><img src="/images/green_blurr_icon.svg" loading="lazy" style="-webkit-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Green Glow Effect" class="section-glow-image one"><img src="/images/violet_blurr_icon.svg" loading="lazy" style="-webkit-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Purple Glow Effect" class="section-glow-image two"></div>
+    </section>
+    <FaqSection />
+    <Cta />
+  </main>
+</BaseLayout>

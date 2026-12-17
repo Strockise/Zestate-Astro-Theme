@@ -1,0 +1,26 @@
+[
+  {
+    "id": 8,
+    "documentId": "kug49ly8j0kxl7pu1b7nsqgg",
+    "name": "Apartment",
+    "slug": "apartment"
+  },
+  {
+    "id": 6,
+    "documentId": "e54alkv2ocy0x2zn839c90o3",
+    "name": "Residential",
+    "slug": "residential"
+  },
+  {
+    "id": 4,
+    "documentId": "as22vyo77ynokz6jm4vezexw",
+    "name": "Commercial",
+    "slug": "commercial"
+  },
+  {
+    "id": 2,
+    "documentId": "pehilze60t9cputm7u7q4rwx",
+    "name": "Office space",
+    "slug": "office-space"
+  }
+]

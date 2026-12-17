@@ -1,0 +1,37 @@
+---
+/**
+ * Results page of the listing search box (/search?query=…).
+ * The site is static, so every property is rendered and the cards that do not match are hidden in the browser.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cta from '../components/Cta.astro';
+import ListingSections from '../components/listing/ListingSections.astro';
+import { getProperties } from '../lib/content';
+
+const properties = await getProperties();
+---
+
+<BaseLayout pageId="6751445d11c6b6144adf50fd" navVariant="base" title="Search Properties – Zestate" description="Search the Zestate property listings by name, address, type or location." noindex>
+  <div class="main">
+    <ListingSections properties={properties} emptyText="No properties match your search." ids={{ filters: '8a15f012-3957-14f5-fc50-329c37dd5bd2', list: '2ae6cf27-26d4-d1ff-332a-29a9df0cecee' }} />
+    <Cta />
+  </div>
+  <script slot="scripts" is:inline>
+    (function () {
+      var query = (new URLSearchParams(location.search).get('query') || '').trim().toLowerCase();
+      var input = document.getElementById('search');
+      if (input) input.value = query;
+      if (!query) return;
+      var words = query.split(/\s+/);
+      var shown = 0;
+      document.querySelectorAll('[data-search]').forEach(function (card) {
+        var text = card.getAttribute('data-search');
+        var match = words.every(function (w) { return text.indexOf(w) !== -1; });
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      var empty = document.querySelector('[data-listing-empty]');
+      if (empty) empty.hidden = shown > 0;
+    })();
+  </script>
+</BaseLayout>

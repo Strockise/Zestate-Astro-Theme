@@ -1,0 +1,26 @@
+[
+  {
+    "id": 8,
+    "documentId": "nnpkye7bh7ypwtwg9m58rtdw",
+    "name": "10K - 50k",
+    "slug": "10k---50k"
+  },
+  {
+    "id": 6,
+    "documentId": "u4ecavmfpgbmb2iod00095u4",
+    "name": "50K - 100k",
+    "slug": "50k---100k"
+  },
+  {
+    "id": 4,
+    "documentId": "qvlk96aeaia7ids8a5l5lda5",
+    "name": "100k - 500K",
+    "slug": "100k---500k"
+  },
+  {
+    "id": 2,
+    "documentId": "q8w0p3ai324cklil9jxh94zm",
+    "name": "500K Up",
+    "slug": "500k-up"
+  }
+]

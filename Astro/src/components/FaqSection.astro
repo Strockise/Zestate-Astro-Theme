@@ -1,0 +1,57 @@
+---
+interface Props {
+  title?: string;
+  items?: { question: string; answer: string }[];
+}
+
+const answer =
+  'We conduct a comprehensive market analysis to determine a competitive price, considering recent sales, current market trends, and your property’s unique features.';
+
+const {
+  title = 'Frequently Asked Questions',
+  items = [
+    { question: 'How is my property’s selling price determined?', answer },
+    { question: 'Do I need to make repairs or improvements before selling?', answer },
+    { question: 'How do I get started with Zestate?', answer },
+    { question: 'What marketing strategies do you use to sell properties?', answer },
+    { question: 'How does Zestate help with the negotiation process?', answer },
+  ],
+} = Astro.props;
+
+// Webflow classes that position each accordion item ("one" … "five").
+const order = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+---
+
+<section class="faq-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="faq-contents-wrapper">
+      <div class="section-heading-block flex-center">
+        <div class="section-title-block max-width-650">
+          <h2 class="section-title text-black">{title}</h2>
+          <div class="text-animation-block variant-white"></div>
+        </div>
+      </div>
+      <div data-w-id="471e8cc3-6c6c-526d-4ede-962e1ada22ff" class="faq-contents-block">
+        {
+          items.map((item, i) => (
+            <div data-delay="0" data-hover="false" data-w-id={i === 0 ? '471e8cc3-6c6c-526d-4ede-962e1ada2300' : undefined} class={`faq-item ${order[i] ?? ''} w-dropdown`}>
+              <div class="faq-toggle w-dropdown-toggle">
+                <div class="faq-title">{item.question}</div>
+                <div class="faq-icon-wrap">
+                  <div aria-hidden="true" class="faq-arrow w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="33" viewBox="0 0 32 33" fill="none">
+                      <path d="M9 13.521L14.7239 19.2449C15.1683 19.6893 15.3905 19.9115 15.6667 19.9115C15.9428 19.9115 16.1651 19.6893 16.6095 19.2449L22.3333 13.521" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg></div>
+                </div>
+              </div>
+              <nav class="faq-text-wrap w-dropdown-list">
+                <div class="faq-text-block">
+                  <p class="faq-text">{item.answer}</p>
+                </div>
+              </nav>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentCard from '../../components/cards/AgentCard.astro';
+import { getAgents } from '../../lib/content';
+import Cta from '../../components/Cta.astro';
+const agents = await getAgents();
+---
+
+<BaseLayout pageId="675598bf52809136ad7c3c82" navVariant="black" title="Our Agents – Zestate" description="Meet the Zestate real estate agents: experienced professionals who guide you through buying, selling and investing in property.">
+  <main class="main">
+    <section data-w-id="48ddfd9d-15ba-7775-7984-180751a274c0" class="all-agents-section page-top-gap">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="all-agents-contents-wrapper">
+          <div class="section-heading-block flex-center">
+            <div class="display-title-block">
+              <div class="overflow-none">
+                <h1 class="display-title one">Your Dream</h1>
+              </div>
+              <div class="overflow-none">
+                <div class="display-title two">Home, Guided by</div>
+              </div>
+              <div class="overflow-none">
+                <div class="display-title three">Our <span class="text-purple">Expertise</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="all-agents-cards-wrapper">
+            <div class="agents-cllection-list-wrapper w-dyn-list">
+              <div data-w-id="3236d496-0ad3-e2fa-41d8-5f49f7f2af3f" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" role="list" class="agents-card-block w-dyn-items">
+                {agents.map((agent) => <AgentCard agent={agent} />)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-glow-block"><img src="/images/green_blurr_icon.svg" loading="lazy" style="-webkit-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, null, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Green Glow Effect" class="section-glow-image one"><img src="/images/violet_blurr_icon.svg" loading="lazy" style="-webkit-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" alt="Purple Glow Effect" class="section-glow-image two"></div>
+    </section>
+    <Cta />
+  </main>
+
+</BaseLayout>

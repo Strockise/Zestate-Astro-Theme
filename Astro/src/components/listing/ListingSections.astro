@@ -1,0 +1,107 @@
+---
+/**
+ * Hero + "search, filters and property cards" sections shared by /listing, /search
+ * and the property type / location / price range pages.
+ */
+import PropertyCard from '../cards/PropertyCard.astro';
+import { getPropertyTypes, getPropertyLocations, getPriceRanges, paths, type Property } from '../../lib/content';
+import { currentAttrs } from '../../lib/utils';
+
+interface Props {
+  properties: Property[];
+  /** Interaction ids of the original page (keep them: the animations are keyed by them). */
+  ids: { filters: string; cards?: string; list?: string };
+  /** Class of the card hover arrow wrapper. */
+  arrowClass?: string;
+  heroSizes?: string;
+  /** Text shown when no property matches. */
+  emptyText?: string;
+}
+
+const { properties, ids, arrowClass, heroSizes = '(max-width: 1439px) 100vw, 1440px', emptyText = 'No items found.' } = Astro.props;
+const path = Astro.url.pathname;
+const filters = [
+  { label: 'Property Type', items: await getPropertyTypes(), href: paths.propertyType },
+  { label: 'Location', items: await getPropertyLocations(), href: paths.propertyLocation },
+  { label: 'Price Range', items: await getPriceRanges(), href: paths.priceRange },
+];
+const hidden = 'opacity:0';
+---
+
+<section class="listing-hero-section">
+  <div class="w-layout-blockcontainer main-container height-100 w-container">
+    <div class="listing-hero-contents-wrapper">
+      <div class="section-heading-block">
+        <div class="display-title-block">
+          <div class="overflow-none">
+            <h1 class="display-title text-white one">Discover Your</h1>
+          </div>
+          <div class="overflow-none">
+            <div class="display-title text-white two">Next Property </div>
+          </div>
+          <div class="overflow-none">
+            <div class="display-title text-white three">with Zestate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="listing-hero-image-block"><img src="/images/listing_hero_image.png" loading="eager" sizes={heroSizes} srcset="/images/listing_hero_image-p-500.png 500w, /images/listing_hero_image-p-800.png 800w, /images/listing_hero_image.png 1440w" alt="Close-up of a person's hand holding house keys, indicate a new home or a real estate transaction." class="listing-hero-bg-image" /></div>
+</section>
+<section class="listing-cards-wrapper">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="listing-cards-contents-wrapper">
+      <div data-w-id={ids.filters} style={hidden} class="listing-category-wrapper">
+        <div class="listing-category-search-block">
+          <form action="/search" class="search w-form" role="search"><input class="search-input w-input" maxlength="256" name="query" placeholder="Search" type="search" id="search" aria-label="Search properties" required /><img src="/images/search_icon.svg" loading="lazy" alt="Search Icon" class="search-icon" /><input type="submit" class="search-button w-button" value="Search" /></form>
+        </div>
+        <div class="listing-category-block">
+          {
+            filters.map((filter) => (
+              <div data-hover="false" data-delay="500" class="listing-category w-dropdown">
+                <div class="category-toggle w-dropdown-toggle">
+                  <div class="category-text">{filter.label}</div>
+                  <div aria-hidden="true" class="dropdown-icon w-embed">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none">
+                      <path d="M17 1.00007C17 1.00007 11.1081 9 9 9C6.89173 9 1 1 1 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <nav class="dropdown-list w-dropdown-list">
+                  <div class="filter-collection-list-wrapper w-dyn-list">
+                    {filter.items.length ? (
+                      <div role="list" class="filter-collection-list w-dyn-items">
+                        {filter.items.map((item) => (
+                          <div role="listitem" class="filter-collection-item w-dyn-item">
+                            <a {...currentAttrs(filter.href(item.slug), path, 'filter-option-list-item w-inline-block')}>
+                              <div class="filter-text">{item.name}</div>
+                            </a>
+                            <div class="liner" />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div class="w-dyn-empty">
+                        <div>No items found.</div>
+                      </div>
+                    )}
+                  </div>
+                </nav>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div data-w-id={ids.cards} style={ids.cards ? hidden : undefined} class="listing-cards-block">
+        <div class="featured-cards-wrapper w-dyn-list">
+          <div data-w-id={ids.list} style={ids.list ? hidden : undefined} role="list" class="featured-cards-block w-dyn-items">
+            {properties.map((property) => <PropertyCard property={property} arrowClass={arrowClass} />)}
+          </div>
+          <div class="w-dyn-empty" hidden={properties.length > 0} data-listing-empty>
+            <div>{emptyText}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

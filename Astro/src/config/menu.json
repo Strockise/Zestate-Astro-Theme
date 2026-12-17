@@ -1,0 +1,54 @@
+{
+  "_comment": "Navigation menu. 'columns' are the two columns of the full-screen menu. An item has either 'href' or 'children' (a dropdown). A child with 'firstOf' links to the first entry of that CMS collection (blog, agents, properties).",
+  "columns": [
+    [
+      {
+        "label": "Home",
+        "children": [
+          { "label": "Home One", "href": "/" },
+          { "label": "Home Two", "href": "/home-v2" }
+        ]
+      },
+      { "label": "About us", "href": "/about-us" },
+      {
+        "label": "Service",
+        "children": [
+          { "label": "Selling", "href": "/selling" },
+          { "label": "Buying", "href": "/buying" },
+          { "label": "Consulting", "href": "/consulting" }
+        ]
+      },
+      { "label": "Listing", "href": "/listing" },
+      { "label": "Agent", "href": "/agents" }
+    ],
+    [
+      { "label": "Blog", "href": "/blog" },
+      { "label": "Contact us", "href": "/contact-us" },
+      {
+        "label": "Pages",
+        "pages": true,
+        "children": [
+          { "label": "Blog Details", "firstOf": "blog" },
+          { "label": "Agent Details", "firstOf": "agents" },
+          { "label": "Listing details", "firstOf": "properties" },
+          { "label": "404", "href": "/404" }
+        ]
+      }
+    ]
+  ],
+  "footer": {
+    "main": [
+      { "label": "Home", "href": "/" },
+      { "label": "About Us", "href": "/about-us" },
+      { "label": "Service", "href": "/services" },
+      { "label": "Listing", "href": "/listing" },
+      { "label": "Blog", "href": "/blog" },
+      { "label": "Contact Us", "href": "/contact-us" }
+    ],
+    "bottom": [
+      { "label": "Buying", "href": "/buying" },
+      { "label": "Selling", "href": "/selling" },
+      { "label": "Consulting", "href": "/consulting" }
+    ]
+  }
+}
