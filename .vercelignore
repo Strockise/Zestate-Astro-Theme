@@ -1,0 +1,11 @@
+# Files a CLI deploy must not upload (local secrets, conversion sources, Strapi runtime data)
+**/.env
+**/.env.*
+!**/.env.example
+/Template/
+/CMS/
+/SKILL.md
+/Strapi/
+**/node_modules/
+**/dist/
+**/.astro/
