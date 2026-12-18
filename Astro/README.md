@@ -2,6 +2,8 @@
 
 A real estate theme for **Astro 7** with property listings, agents and a blog, all managed in **Strapi 5**.
 
+**Live demo:** https://zestate-astro-theme.vercel.app · **Source:** https://github.com/Strockise/Zestate-Astro-Theme
+
 **Pages:** two home pages, About, Services (Buying, Selling, Consulting), Listing, Agents, Blog, Contact, Search and 404, plus pages generated from Strapi for every property, agent, blog post, blog category, property type, location and price range.
 
 ## Quick start
